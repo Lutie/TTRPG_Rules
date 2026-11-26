@@ -183,6 +183,17 @@ function TabTraits() {
     setExpandedTraits(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const isTraitActif = (traitEntry) => traitEntry.actif !== false;
+
+  const toggleTraitActif = (index) => {
+    updateCharacter(prev => ({
+      ...prev,
+      traits: (prev.traits || []).map((t, i) =>
+        i === index ? { ...t, actif: t.actif === false ? true : false } : t
+      )
+    }));
+  };
+
   const isParticuliariteActive = (anchor) => {
     const info = DATA.particularites?.[anchor];
     const defaultActive = !info?.coutPP;
@@ -270,6 +281,8 @@ function TabTraits() {
                 onRemove={removeTrait}
                 onRangChange={updateRang}
                 onUpdate={updateCustomTrait}
+                isActive={isTraitActif(t)}
+                onToggleActive={() => toggleTraitActif(t._index)}
               />
             ) : (
               <TraitCard
@@ -282,6 +295,8 @@ function TabTraits() {
                 onChoixChange={updateChoix}
                 choixOptions={choixOptions}
                 takenChoixPerTrait={takenChoixPerTrait}
+                isActive={isTraitActif(t)}
+                onToggleActive={() => toggleTraitActif(t._index)}
               />
             ))}
           </TraitSection>
@@ -371,6 +386,8 @@ function TabTraits() {
                 onChoixChange={updateChoix}
                 choixOptions={choixOptions}
                 takenChoixPerTrait={takenChoixPerTrait}
+                isActive={isTraitActif(t)}
+                onToggleActive={() => toggleTraitActif(t._index)}
               />
             ))}
           </TraitSection>
@@ -394,6 +411,8 @@ function TabTraits() {
                 onRemove={removeTrait}
                 onRangChange={updateRang}
                 onUpdate={updateCustomTrait}
+                isActive={isTraitActif(t)}
+                onToggleActive={() => toggleTraitActif(t._index)}
               />
             ) : (
               <TraitCard
@@ -406,6 +425,8 @@ function TabTraits() {
                 onChoixChange={updateChoix}
                 choixOptions={choixOptions}
                 takenChoixPerTrait={takenChoixPerTrait}
+                isActive={isTraitActif(t)}
+                onToggleActive={() => toggleTraitActif(t._index)}
               />
             ))}
           </TraitSection>
@@ -539,7 +560,7 @@ function ParticuliariteCard({ index, particuliarite, expandedTraits, onToggle, i
 
 // ─── Carte d'un trait dans la fiche ──────────────────────────────────────────
 
-function TraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChange, onChoixChange, choixOptions, takenChoixPerTrait }) {
+function TraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChange, onChoixChange, choixOptions, takenChoixPerTrait, isActive, onToggleActive }) {
   const t = traitEntry.info;
   const expandKey = traitEntry._index;
   const isExpanded = expandedTraits[expandKey] || false;
@@ -556,7 +577,7 @@ function TraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChang
   }, [t.choix, choixOptions, takenChoixPerTrait, traitEntry.id, traitEntry.choix]);
 
   return (
-    <div className={`trait-item ${isExpanded ? 'expanded' : ''} trait-${t.type.replace(/_/g, '-')}`}>
+    <div className={`trait-item ${isExpanded ? 'expanded' : ''} trait-${t.type.replace(/_/g, '-')}${!isActive ? ' trait-inactive' : ''}`}>
       <div className="trait-header">
         <div className="trait-info">
           <span className="trait-nom">{t.nom}</span>
@@ -606,6 +627,13 @@ function TraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChang
           ))}
         </div>
         <div className="trait-controls">
+          <button
+            className={`btn-particularite-toggle ${isActive ? 'active' : 'inactive'}`}
+            onClick={onToggleActive}
+            title={isActive ? 'Désactiver' : 'Activer'}
+          >
+            {isActive ? '●' : '○'}
+          </button>
           <button className="btn-trait-toggle" onClick={() => onToggle(expandKey)}>
             {isExpanded ? '▲' : '▼'}
           </button>
@@ -843,14 +871,14 @@ function TraitResultItem({ trait, isExpanded, onToggle, onAdd }) {
 
 // ─── Carte d'un trait custom (éditable inline) ────────────────────────────────
 
-function CustomTraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChange, onUpdate }) {
+function CustomTraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRangChange, onUpdate, isActive, onToggleActive }) {
   const expandKey = traitEntry._index;
   const isExpanded = expandedTraits[expandKey] || false;
   const isDesavantage = traitEntry.type === 'desavantage';
   const coutTotal = (traitEntry.coutPP || 1) * traitEntry.rang;
 
   return (
-    <div className={`trait-item ${isExpanded ? 'expanded' : ''} trait-custom trait-${traitEntry.type?.replace(/_/g, '-')}`}>
+    <div className={`trait-item ${isExpanded ? 'expanded' : ''} trait-custom trait-${traitEntry.type?.replace(/_/g, '-')}${!isActive ? ' trait-inactive' : ''}`}>
       <div className="trait-header">
         <div className="trait-info">
           <input
@@ -875,6 +903,13 @@ function CustomTraitCard({ traitEntry, expandedTraits, onToggle, onRemove, onRan
           <span className="trait-tag tag-custom">Personnalisé</span>
         </div>
         <div className="trait-controls">
+          <button
+            className={`btn-particularite-toggle ${isActive ? 'active' : 'inactive'}`}
+            onClick={onToggleActive}
+            title={isActive ? 'Désactiver' : 'Activer'}
+          >
+            {isActive ? '●' : '○'}
+          </button>
           <button className="btn-trait-toggle" onClick={() => onToggle(expandKey)}>{isExpanded ? '▲' : '▼'}</button>
           <button className="btn-trait-delete" onClick={() => onRemove(traitEntry._index)} title="Supprimer">✕</button>
         </div>

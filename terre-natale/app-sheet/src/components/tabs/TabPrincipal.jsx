@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useCharacter } from '../../context/CharacterContext';
-import { useCharacterCalculations } from '../../hooks/useCharacterCalculations';
+import { useCharacterCalculations, computeBonusConfig } from '../../hooks/useCharacterCalculations';
 import DATA from '../../data';
 import AttributeBlock from '../common/AttributeBlock';
 import Section from '../common/Section';
@@ -376,28 +376,7 @@ function TabPrincipal() {
       </Section>
 
       {/* Sauvegardes */}
-      <Section title="Sauvegardes">
-        <div className="sauvegardes-grid">
-          {DATA.sauvegardes.map(sauv => {
-            const attrDisplay = Array.isArray(sauv.attribut) ? sauv.attribut.join('/') : sauv.attribut;
-            const mod = Array.isArray(sauv.attribut)
-              ? Math.max(...sauv.attribut.map(a => calc.getMod(a)))
-              : calc.getMod(sauv.attribut);
-            const estMajeure = calc.caste?.sauvegardesMajeures?.includes(sauv.nom);
-            const estMineure = calc.caste?.sauvegardesMineures?.includes(sauv.nom);
-            let typeClass = '';
-            if (estMajeure) typeClass = 'majeure';
-            else if (estMineure) typeClass = 'mineure';
-            return (
-              <div key={sauv.id} className={`sauvegarde-box ${typeClass}`}>
-                <span className="sauv-name">{sauv.nom}</span>
-                <span className="sauv-value">{formatMod(mod)}</span>
-                <span className="sauv-attrs">({attrDisplay})</span>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+      <SauvegardesSection calc={calc} character={character} />
 
       {/* Caractéristiques */}
       <Section title="Caractéristiques">
@@ -459,6 +438,11 @@ function TabPrincipal() {
       {/* Entraînements */}
       <Section title="Entraînements">
         <EntrainementsSection character={character} updateCharacter={updateCharacter} />
+      </Section>
+
+      {/* Naturel */}
+      <Section title="Naturel">
+        <NaturelSection character={character} updateCharacter={updateCharacter} />
       </Section>
 
       {/* Modal Origines */}
@@ -967,6 +951,85 @@ function EntrainementsSection({ character, updateCharacter }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function SauvegardesSection({ calc, character }) {
+  const bonus = computeBonusConfig(character);
+  return (
+    <Section title="Sauvegardes">
+      <div className="sauvegardes-grid">
+        {DATA.sauvegardes.map(sauv => {
+          const attrDisplay = Array.isArray(sauv.attribut) ? sauv.attribut.join('/') : sauv.attribut;
+          const baseMod = Array.isArray(sauv.attribut)
+            ? Math.max(...sauv.attribut.map(a => calc.getMod(a)))
+            : calc.getMod(sauv.attribut);
+          const mod = baseMod + (bonus[`sauvegarde_${sauv.id}`] || 0);
+          const estMajeure = calc.caste?.sauvegardesMajeures?.includes(sauv.nom);
+          const estMineure = calc.caste?.sauvegardesMineures?.includes(sauv.nom);
+          let typeClass = '';
+          if (estMajeure) typeClass = 'majeure';
+          else if (estMineure) typeClass = 'mineure';
+          return (
+            <div key={sauv.id} className={`sauvegarde-box ${typeClass}`}>
+              <span className="sauv-name">{sauv.nom}</span>
+              <span className="sauv-value">{formatMod(mod)}</span>
+              <span className="sauv-attrs">({attrDisplay})</span>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+function NaturelSection({ character, updateCharacter }) {
+  const infos = character.infos || {};
+  const armeNatCat = infos.armeNaturelleCategorie ?? 0;
+  const armureNatCat = infos.armureNaturelleCategorie ?? 0;
+
+  const setArme = (val) => {
+    updateCharacter(prev => ({
+      ...prev,
+      infos: {
+        ...(prev.infos || {}),
+        armeNaturelleCategorie: val,
+        ...(val === 0 ? { armeNaturelleSlot: null } : {})
+      }
+    }));
+  };
+
+  const setArmure = (val) => {
+    updateCharacter(prev => ({
+      ...prev,
+      infos: {
+        ...(prev.infos || {}),
+        armureNaturelleCategorie: val,
+        ...(val === 0 ? { armureNaturelleEquipee: false } : {})
+      }
+    }));
+  };
+
+  return (
+    <div className="naturel-section">
+      {[
+        { label: 'Arme naturelle', val: armeNatCat, set: setArme },
+        { label: 'Armure naturelle', val: armureNatCat, set: setArmure }
+      ].map(({ label, val, set }) => (
+        <div key={label} className="naturel-row">
+          <span className="naturel-label">{label}</span>
+          <div className="naturel-stepper">
+            {[0, 1, 2].map(n => (
+              <button
+                key={n}
+                className={`naturel-btn${val === n ? ' active' : ''}`}
+                onClick={() => set(n)}
+              >{n}</button>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

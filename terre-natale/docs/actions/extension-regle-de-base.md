@@ -76,7 +76,7 @@ Test : Dés + Communication (G) + Contre Argument (C) + modificateur d’Attribu
 ---
 ### Encaisser [Physical] [Defense] [Reaction] — ⮌
 
-Description : Le personnage tente de réduire l’impact du coup en tirant parti de son armure ou de sa propre endurance. Il peut se recroqueviller pour présenter les zones les plus protégées, serrer les dents et encaisser la douleur, ou simplement opposer la masse de son corps au choc pour en amortir la force. Pas de réussite à obtenir, chaque degré de réussite (contre une difficulté de 5) octroie "une augmentation effective de la catégorie d'armure de 1" (soit 1 en protection, 1 en résistance et 3 en absorption).
+Description : Le personnage tente de réduire l’impact du coup en tirant parti de son armure ou de sa propre endurance. Il peut se recroqueviller pour présenter les zones les plus protégées, serrer les dents et encaisser la douleur, ou simplement opposer la masse de son corps au choc pour en amortir la force. Pas de réussite à obtenir, chaque degré de réussite (contre une difficulté de 5) octroie "une augmentation effective de la catégorie d’armure de 1" (soit 1 en protection, 1 en résistance et 3 en absorption). Le gain total ne peut pas dépasser la catégorie d’armure actuelle — au mieux la catégorie est doublée.
 
 Test : Dés + Défense (G) + Armure (C) + modificateur de Constitution contre l’Attaque adverse.
 

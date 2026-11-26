@@ -198,12 +198,13 @@ Un opérateur peut contrôler simultanément un nombre total de **catégories** 
 
 | Événement | Consommation d'autonomie |
 | --- | ---: |
-| Action nécessitant un test (attaque, compétence, etc.) | −1 |
+| Tour où le drône/automate est utilisé (en confrontation) | −1 |
+| Action réalisée hors confrontation | −1 |
+| Déplacement seul (sans test) | 0 |
 | Fin de journée active | −2 |
 | Fin de journée, automate autonome (Manoeuvrabilité 6) | −4 |
-| Déplacement seul (sans test) | 0 |
 
-À **0**, l'automate est inactif. **Recharger** un automate coûte **1 charge steam par point de Catégorie** du châssis.
+À **0**, l'automate est inactif. **Recharger** l'autonomie d'un appareil coûte **1 batterie steam par point de Catégorie** du châssis ; la batterie doit avoir une qualité identique à celle de l'appareil rechargé.
 
 ### Compétences
 

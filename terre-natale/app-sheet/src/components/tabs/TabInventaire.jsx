@@ -6,6 +6,10 @@ import MATIERES from '../../data/matieres.json';
 import Section from '../common/Section';
 
 const ATTRIBUTS_PRINCIPAUX = DATA.attributsPrincipaux.map(a => a.id);
+const ATTRIBUTS_OUTIL = [
+  ...DATA.attributsPrincipaux,
+  ...DATA.attributsSpeciaux.filter(a => ['MAG', 'LOG', 'CHN', 'EQU'].includes(a.id))
+];
 
 const TYPES_OBJET = [
   { id: 'arme', label: 'Arme' },
@@ -15,11 +19,12 @@ const TYPES_OBJET = [
   { id: 'focalisateur', label: 'Focalisateur' },
   { id: 'outil', label: 'Outil' },
   { id: 'consommable', label: 'Consommable' },
+  { id: 'munition', label: 'Munitions' },
   { id: 'autre', label: 'Autre' }
 ];
 
 const TYPES_AVEC_QUALITE = ['arme', 'armure', 'sous_piece_armure', 'colifichet', 'focalisateur', 'outil', 'autre', 'consommable'];
-const TYPES_AVEC_CATEGORIE = ['arme', 'armure', 'sous_piece_armure', 'focalisateur', 'outil', 'autre'];
+const TYPES_AVEC_CATEGORIE = ['arme', 'armure', 'sous_piece_armure', 'focalisateur', 'outil', 'autre', 'munition'];
 const TYPES_EN_MAIN = ['arme', 'focalisateur'];
 const TYPES_EQUIPABLES = ['arme', 'armure', 'sous_piece_armure', 'colifichet', 'focalisateur'];
 const TYPES_AVEC_PROMOTIONS = ['arme', 'outil', 'armure', 'sous_piece_armure', 'colifichet'];
@@ -75,6 +80,20 @@ const TYPES_ARME = [
 
 const getForme = (id) => FORMES_ARME.find(f => f.id === id);
 const getTypeArme = (id) => TYPES_ARME.find(t => t.id === id);
+
+function getMagasin(arme) {
+  const cat = arme.categorie ?? 1;
+  if (arme.mecanique && arme.aFeu) return Math.max(1, 12 - 2 * cat);
+  if (arme.mecanique && arme.forme === 'distance') return 1;
+  return 0;
+}
+
+function getCoutRechargement(arme) {
+  if (!arme.mecanique) return null;
+  if (arme.aFeu && arme.dangereuse) return '3 ACTS + ACTR (ou 2 ACTS + ACTL + ACTR si accès rapide)';
+  if (arme.aFeu) return '2 ACTS + ACTR (ou ACTS + ACTL + ACTR si accès rapide)';
+  return '1 ACTS';
+}
 
 // Taille, Gabarit, Équilibre : -2 à +2 (impactent le poids de l'arme)
 const ARME_DIMENSIONS = [
@@ -202,9 +221,13 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
     taille: objet?.taille ?? 0,
     gabarit: objet?.gabarit ?? 0,
     equilibre: objet?.equilibre ?? 0,
+    mecanique: objet?.mecanique ?? false,
+    aFeu: objet?.aFeu ?? false,
+    dangereuse: objet?.dangereuse ?? false,
     attributOutil: objet?.attributOutil || 'DEX',
     encombrement: objet?.encombrement ?? 0.125,
     quantite: objet?.quantite ?? 1,
+    isMunition: (objet?.type || 'arme') === 'munition',
     slotType: objet?.slotType || getDefaultSlotType(objet?.type),
     matiereMode: objet?.matiere ? (_matiereMatch ? 'liste' : 'libre') : 'liste',
     matiereNom: _matiereMatch?.nom ?? '',
@@ -218,6 +241,7 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
   const isConsommable = form.type === 'consommable';
   const isSousPiece = form.type === 'sous_piece_armure';
   const isColifichet = form.type === 'colifichet';
+  const isMunition = form.type === 'munition';
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) onClose();
@@ -242,12 +266,18 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
       data.taille = form.taille;
       data.gabarit = form.gabarit;
       data.equilibre = form.equilibre;
+      data.mecanique = form.mecanique;
+      data.aFeu = form.aFeu;
+      data.dangereuse = form.dangereuse;
     }
     if (form.type === 'outil') {
       data.attributOutil = form.attributOutil;
     }
     if (form.type === 'consommable') {
       data.encombrement = form.encombrement;
+      data.quantite = form.quantite;
+    }
+    if (form.type === 'munition') {
       data.quantite = form.quantite;
     }
     if (form.type === 'sous_piece_armure' || form.type === 'colifichet') {
@@ -391,6 +421,32 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
                     </div>
                   ))}
                 </div>
+                <div className="inventaire-modal-flags">
+                  <label className="inventaire-flag-toggle">
+                    <input type="checkbox" checked={form.mecanique}
+                      onChange={e => {
+                        const v = e.target.checked;
+                        setForm({ ...form, mecanique: v, aFeu: v ? form.aFeu : false, dangereuse: v ? form.dangereuse : false });
+                      }} />
+                    <span>Mécanique</span>
+                    <small>(perforation +cat, enraiement 5%+1%×cat)</small>
+                  </label>
+                  <label className={`inventaire-flag-toggle${!form.mecanique ? ' disabled' : ''}`}>
+                    <input type="checkbox" checked={form.aFeu} disabled={!form.mecanique}
+                      onChange={e => {
+                        const v = e.target.checked;
+                        setForm({ ...form, aFeu: v, dangereuse: v ? form.dangereuse : false });
+                      }} />
+                    <span>À feu</span>
+                    <small>(perforation ×2cat, enraiement 5%+2%×cat)</small>
+                  </label>
+                  <label className={`inventaire-flag-toggle${!form.aFeu ? ' disabled' : ''}`}>
+                    <input type="checkbox" checked={form.dangereuse} disabled={!form.aFeu}
+                      onChange={e => setForm({ ...form, dangereuse: e.target.checked })} />
+                    <span>Dangereuse</span>
+                    <small>(+cat dégâts, enraiement 5%+3%×cat)</small>
+                  </label>
+                </div>
               </>
             )}
             {isOutil && (
@@ -400,8 +456,8 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
                   value={form.attributOutil}
                   onChange={e => setForm({ ...form, attributOutil: e.target.value })}
                 >
-                  {ATTRIBUTS_PRINCIPAUX.map(id => (
-                    <option key={id} value={id}>{id}</option>
+                  {ATTRIBUTS_OUTIL.map(a => (
+                    <option key={a.id} value={a.id}>{a.id} — {a.nom}</option>
                   ))}
                 </select>
               </div>
@@ -428,6 +484,17 @@ function ObjetModal({ objet, isEdit, onSave, onClose }) {
                     onChange={e => setForm({ ...form, quantite: Math.max(1, parseInt(e.target.value) || 1) })}
                   />
                 </div>
+              </div>
+            )}
+            {isMunition && (
+              <div className="info-field">
+                <label>Quantité</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={form.quantite}
+                  onChange={e => setForm({ ...form, quantite: Math.max(1, parseInt(e.target.value) || 1) })}
+                />
               </div>
             )}
             {TYPES_AVEC_MATIERE.includes(form.type) && (
@@ -626,7 +693,7 @@ function AmeliorationEditForm({ objet, amel, slotsRestants, onSave, onCancel, on
   );
 }
 
-function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainements, onToggle, onEdit, onEquip, onUnequip, onDelete, onConsommer, onUpdateAmeliorations, onUpdatePromotions }) {
+function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainements, onToggle, onEdit, onEquip, onUnequip, onDelete, onConsommer, onUpdateAmeliorations, onUpdatePromotions, onMajMunitions, onRecharger }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [editingAmelIdx, setEditingAmelIdx] = useState(null);
   const [editingPromIdx, setEditingPromIdx] = useState(null);
@@ -642,7 +709,10 @@ function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainemen
   const isColifichet = objet.type === 'colifichet';
   const isOutil = objet.type === 'outil';
   const isConsommable = objet.type === 'consommable';
+  const isMunition = objet.type === 'munition';
   const qualite = objet.qualite ?? 0;
+  const magasin = isArme ? getMagasin(objet) : 0;
+  const munActuelles = isArme && magasin > 0 ? (objet.munitionsActuelles ?? magasin) : 0;
   const forme = isArme ? getForme(objet.forme) : null;
   const typeArme = isArme ? getTypeArme(objet.typeArme) : null;
   const poids = isArme
@@ -676,7 +746,7 @@ function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainemen
     <div className={`inventaire-ligne ${isExpanded ? 'expanded' : ''}`}>
       <div className="inventaire-ligne-header">
         <div className="inventaire-ligne-info" onClick={onToggle}>
-          <span className="inventaire-ligne-nom">{isArme ? '⚔ ' : isArmure ? '🛡 ' : isSousPiece ? '🔰 ' : isColifichet ? '💍 ' : ''}{objet.nom}</span>
+          <span className="inventaire-ligne-nom">{isArme ? '⚔ ' : isArmure ? '🛡 ' : isSousPiece ? '🔰 ' : isColifichet ? '💍 ' : isMunition ? '🔸 ' : ''}{objet.nom}</span>
           {tropLourd && (
             <span
               className="inventaire-poids-warn"
@@ -701,6 +771,14 @@ function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainemen
           {isConsommable && (
             <span className="inventaire-ligne-slot">×{objet.quantite ?? 1} (enc. {encLabel})</span>
           )}
+          {isMunition && (
+            <span className="inventaire-ligne-slot">×{objet.quantite ?? 1} · C{objet.categorie ?? 0}</span>
+          )}
+          {magasin > 0 && (
+            <span className={`inventaire-munitions-badge ${munActuelles === 0 ? 'vide' : ''}`}>
+              {munActuelles}/{magasin} 🔸
+            </span>
+          )}
           {isEquipped && slotLabel && (
             <span className="inventaire-ligne-slot">{slotLabel}</span>
           )}
@@ -714,6 +792,19 @@ function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainemen
             >
               −1
             </button>
+          )}
+          {isMunition && (
+            <>
+              <button className="inventaire-btn-consommer" onClick={() => onConsommer(objet.id)} title="−1 munition">−1</button>
+              <button className="inventaire-btn-plus" onClick={() => onMajMunitions && onMajMunitions(objet.id, 1)} title="+1 munition">+1</button>
+            </>
+          )}
+          {magasin > 0 && (
+            <>
+              <button className="inventaire-btn-consommer" onClick={() => onMajMunitions && onMajMunitions(objet.id, -1)} title="Tirer (−1 munition)" disabled={munActuelles === 0}>−1</button>
+              <button className="inventaire-btn-plus" onClick={() => onMajMunitions && onMajMunitions(objet.id, 1)} title="+1 munition (manuel)" disabled={munActuelles >= magasin}>+1</button>
+              <button className="inventaire-btn-recharger" onClick={() => onRecharger && onRecharger(objet.id)} title="Recharger depuis l'inventaire">⬆</button>
+            </>
           )}
           {canEquip && (
             <button
@@ -756,6 +847,16 @@ function LigneObjet({ objet, isEquipped, isExpanded, poigne, getMod, entrainemen
                   })
                 ].join(', ')}
               </div>
+              {(objet.mecanique || objet.aFeu || objet.dangereuse) && (() => {
+                const cat = objet.categorie ?? 0;
+                const flags = [];
+                if (objet.mecanique) flags.push(`Mécanique (perforation +${objet.aFeu ? cat * 2 : cat}, enraiement ${5 + (objet.dangereuse ? 3 : objet.aFeu ? 2 : 1) * cat}%)`);
+                if (objet.aFeu && !objet.mecanique) flags.push('À feu');
+                if (objet.dangereuse) flags.push(`Dangereuse (+${cat} dégâts)`);
+                const coutR = getCoutRechargement(objet);
+                if (coutR) flags.push(`Rechargement : ${coutR}`);
+                return <div className="inventaire-detail-auto inventaire-detail-flags">{flags.join(' · ')}</div>;
+              })()}
               <div className="inventaire-detail-auto">
                 {(() => {
                   const baseMod = getMod(forme.attr);
@@ -1074,6 +1175,8 @@ function calculerEncombrement(objets) {
   objets.forEach(o => {
     if (o.type === 'consommable') {
       total += (o.encombrement ?? 0.125) * (o.quantite ?? 1);
+    } else if (o.type === 'munition') {
+      total += 0.125 * (o.quantite ?? 1);
     } else if (TYPES_AVEC_CATEGORIE.includes(o.type)) {
       total += o.categorie ?? 0;
     }
@@ -1101,6 +1204,99 @@ function EncombrementTotal({ objets, encombrementMax }) {
       )}
       Encombrement = {formatEncombrement(enc)}/{encombrementMax}
     </span>
+  );
+}
+
+const SLOTS_ARME_COURT = {
+  mainDirectrice: 'Dir.',
+  mainNonDirectrice: 'N-Dir.',
+  deuxMains: '2M'
+};
+
+function NaturelEquipSection({ character, updateCharacter }) {
+  const infos = character.infos || {};
+  const armeNatCat = infos.armeNaturelleCategorie ?? 0;
+  const armureNatCat = infos.armureNaturelleCategorie ?? 0;
+  const armeNatSlot = infos.armeNaturelleSlot ?? null;
+  const armureNatEquipee = infos.armureNaturelleEquipee ?? false;
+
+  if (armeNatCat === 0 && armureNatCat === 0) return null;
+
+  const setArmeSlot = (slot) => {
+    updateCharacter(prev => ({
+      ...prev,
+      infos: { ...(prev.infos || {}), armeNaturelleSlot: slot }
+    }));
+  };
+
+  const setArmureEquipee = (val) => {
+    updateCharacter(prev => ({
+      ...prev,
+      infos: { ...(prev.infos || {}), armureNaturelleEquipee: val }
+    }));
+  };
+
+  return (
+    <Section title="Naturel">
+      <div className="inventaire-liste">
+        {armeNatCat > 0 && (
+          <div className="inventaire-ligne">
+            <div className="inventaire-ligne-header">
+              <div className="inventaire-ligne-info">
+                <span className="inventaire-ligne-nom">⚔ Arme naturelle</span>
+                <span className="inventaire-ligne-stats">
+                  <span className="inventaire-categorie">C{armeNatCat}</span>
+                </span>
+                <span className="inventaire-ligne-type">Contondant</span>
+                {armeNatSlot && (
+                  <span className="inventaire-ligne-slot">{SLOTS[armeNatSlot]}</span>
+                )}
+              </div>
+              <div className="inventaire-ligne-actions">
+                <div className="naturel-slot-picker">
+                  {[null, 'mainDirectrice', 'mainNonDirectrice', 'deuxMains'].map(s => (
+                    <button
+                      key={s ?? 'none'}
+                      className={`naturel-slot-btn${armeNatSlot === s ? ' active' : ''}`}
+                      onClick={() => setArmeSlot(s)}
+                      title={s ? SLOTS[s] : 'Non équipée'}
+                    >{s ? SLOTS_ARME_COURT[s] : '—'}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        {armureNatCat > 0 && (
+          <div className="inventaire-ligne">
+            <div className="inventaire-ligne-header">
+              <div className="inventaire-ligne-info">
+                <span className="inventaire-ligne-nom">🛡 Armure naturelle</span>
+                <span className="inventaire-ligne-stats">
+                  <span className="inventaire-categorie">C{armureNatCat}</span>
+                </span>
+                <span className="inventaire-ligne-type">Armure naturelle</span>
+                {armureNatEquipee && (
+                  <span className="inventaire-ligne-slot">{SLOTS['armure']}</span>
+                )}
+              </div>
+              <div className="inventaire-ligne-actions">
+                <div className="naturel-slot-picker">
+                  {[false, true].map(v => (
+                    <button
+                      key={String(v)}
+                      className={`naturel-slot-btn${armureNatEquipee === v ? ' active' : ''}`}
+                      onClick={() => setArmureEquipee(v)}
+                      title={v ? 'Équipée' : 'Non équipée'}
+                    >{v ? 'Équipée' : '—'}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </Section>
   );
 }
 
@@ -1269,6 +1465,49 @@ function TabInventaire() {
     });
   };
 
+  const handleMajMunitions = (armeId, delta) => {
+    updateCharacter(prev => {
+      const inv = prev.inventaire || [];
+      const arme = inv.find(o => o.id === armeId);
+      if (!arme) return prev;
+      const mag = getMagasin(arme);
+      const actuel = arme.munitionsActuelles ?? mag;
+      const newVal = Math.max(0, Math.min(mag, actuel + delta));
+      return {
+        ...prev,
+        inventaire: inv.map(o => o.id === armeId ? { ...o, munitionsActuelles: newVal } : o)
+      };
+    });
+  };
+
+  const handleRecharger = (armeId) => {
+    updateCharacter(prev => {
+      const inv = [...(prev.inventaire || [])];
+      const armeIdx = inv.findIndex(o => o.id === armeId);
+      if (armeIdx === -1) return prev;
+      const arme = inv[armeIdx];
+      const mag = getMagasin(arme);
+      const actuel = arme.munitionsActuelles ?? mag;
+      const besoin = mag - actuel;
+      if (besoin <= 0) return prev;
+      const cat = arme.categorie ?? 1;
+      let restant = besoin;
+      const newInv = inv.map(o => {
+        if (restant <= 0 || o.type !== 'munition' || (o.categorie ?? 0) !== cat) return o;
+        const pris = Math.min(restant, o.quantite ?? 1);
+        restant -= pris;
+        const newQte = (o.quantite ?? 1) - pris;
+        return newQte > 0 ? { ...o, quantite: newQte } : null;
+      }).filter(Boolean);
+      const charged = besoin - restant;
+      newInv[newInv.findIndex(o => o.id === armeId)] = {
+        ...arme,
+        munitionsActuelles: actuel + charged
+      };
+      return { ...prev, inventaire: newInv };
+    });
+  };
+
   return (
     <div id="tab-inventaire" className="tab-content active">
       <div className="inventaire-add-bar">
@@ -1299,10 +1538,14 @@ function TabInventaire() {
               onConsommer={handleConsommer}
               onUpdateAmeliorations={handleUpdateAmeliorations}
               onUpdatePromotions={handleUpdatePromotions}
+              onMajMunitions={handleMajMunitions}
+              onRecharger={handleRecharger}
             />
           ))}
         </div>
       </Section>
+
+      <NaturelEquipSection character={character} updateCharacter={updateCharacter} />
 
       <Section title="Inventaire" headerContent={
         <EncombrementTotal objets={inventaire} encombrementMax={calc.encombrementMax} />
@@ -1328,6 +1571,8 @@ function TabInventaire() {
               onConsommer={handleConsommer}
               onUpdateAmeliorations={handleUpdateAmeliorations}
               onUpdatePromotions={handleUpdatePromotions}
+              onMajMunitions={handleMajMunitions}
+              onRecharger={handleRecharger}
             />
           ))}
         </div>

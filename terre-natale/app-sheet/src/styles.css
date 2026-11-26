@@ -82,6 +82,13 @@ header h1 {
   vertical-align: middle;
 }
 
+.title-character-name {
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
 .header-actions {
   display: flex;
   gap: 10px;
@@ -1867,6 +1874,84 @@ header h1 {
   font-size: 0.75rem;
   color: var(--color-text-light);
   font-style: italic;
+}
+
+/* === Section Naturel (TabPrincipal) === */
+.naturel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.naturel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.naturel-label {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.naturel-stepper {
+  display: flex;
+  gap: 4px;
+}
+
+.naturel-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.naturel-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.naturel-btn.active {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+/* === Naturel slot picker (TabInventaire) === */
+.naturel-slot-picker {
+  display: flex;
+  gap: 4px;
+}
+
+.naturel-slot-btn {
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.naturel-slot-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.naturel-slot-btn.active {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
 }
 
 /* === Sections Origines === */
@@ -6595,6 +6680,27 @@ header h1 {
   accent-color: var(--color-accent);
 }
 
+.config-default-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.config-default-row input[type="number"] {
+  width: 64px;
+  padding: 3px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .btn-config {
   padding: 8px 16px;
   font-family: var(--font-body);
@@ -7347,6 +7453,132 @@ header h1 {
 
 .inventaire-modal-row .info-field {
   flex: 1;
+}
+
+.inventaire-modal-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.inventaire-flag-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.inventaire-flag-toggle.disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.inventaire-flag-toggle span {
+  font-weight: 500;
+}
+
+.inventaire-flag-toggle small {
+  color: var(--color-text-light);
+  font-size: 0.78rem;
+}
+
+.inventaire-detail-flags {
+  color: var(--color-accent-light);
+  font-style: italic;
+}
+
+/* Bouton + munitions */
+.inventaire-btn-plus {
+  background: none;
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+.inventaire-btn-plus:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-bg-light);
+  border-color: var(--color-accent);
+}
+.inventaire-btn-plus:disabled,
+.inventaire-btn-consommer:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Badge munitions dans inventaire */
+.inventaire-munitions-badge {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-bg-light);
+  white-space: nowrap;
+}
+.inventaire-munitions-badge.vide {
+  background: var(--color-danger, #c0392b);
+}
+
+/* Bouton recharger inventaire */
+.inventaire-btn-recharger {
+  background: none;
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+.inventaire-btn-recharger:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-light);
+  border-color: var(--color-accent);
+}
+
+/* Badge munitions dans status */
+.status-munitions-badge {
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-bg-light);
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.status-munitions-badge.vide {
+  background: var(--color-danger, #c0392b);
+}
+
+/* Bouton recharger status */
+.btn-status-recharger {
+  background: none;
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px 7px;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-left: 4px;
+}
+.btn-status-recharger:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-light);
+  border-color: var(--color-accent);
+}
+
+/* Bouton Tir dans actions */
+.btn-tir {
+  font-size: 0.8rem;
+}
+.btn-tir-vide {
+  opacity: 0.5;
+  border-color: var(--color-danger, #c0392b);
+  color: var(--color-danger, #c0392b);
 }
 
 .inventaire-ligne-slot {

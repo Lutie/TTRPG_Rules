@@ -132,6 +132,19 @@ const BONUS_GROUPS = [
       { id: 'recuperationPC', nom: 'Récup. PC' },
     ]
   },
+  {
+    groupe: 'Sauvegardes',
+    types: [
+      { id: 'sauvegarde_robustesse',   nom: 'Robustesse' },
+      { id: 'sauvegarde_determination', nom: 'Détermination' },
+      { id: 'sauvegarde_reflexes',     nom: 'Réflexes' },
+      { id: 'sauvegarde_sangfroid',    nom: 'Sang-Froid' },
+      { id: 'sauvegarde_intuition',    nom: 'Intuition' },
+      { id: 'sauvegarde_fortune',      nom: 'Fortune' },
+      { id: 'sauvegarde_opposition',   nom: 'Opposition' },
+      { id: 'sauvegarde_prestige',     nom: 'Prestige' },
+    ]
+  },
 ];
 
 // Lookup rapide id → nom
@@ -168,6 +181,13 @@ function TabConfig() {
     updateCharacter(prev => ({
       ...prev,
       options: { ...prev.options, [key]: !prev.options?.[key] }
+    }));
+  };
+
+  const handleOptionSet = (key, value) => {
+    updateCharacter(prev => ({
+      ...prev,
+      options: { ...prev.options, [key]: value }
     }));
   };
 
@@ -275,6 +295,34 @@ function TabConfig() {
                 onChange={() => handleOptionToggle('scienceActive')}
               />
               <span>Activer l'onglet Science (Steam)</span>
+            </label>
+          </div>
+
+          {/* ── Valeurs par défaut — Combat ── */}
+          <div className="config-option">
+            <div className="config-option-header">
+              <span className="config-option-label">Valeurs par défaut — Combat</span>
+            </div>
+            <p className="config-option-desc">
+              Valeurs pré-remplies dans les modales Confrontation et Nouveau Tour.
+            </p>
+            <label className="config-default-row">
+              <span>Initiative par défaut</span>
+              <input
+                type="number"
+                min="0"
+                value={options.defaultInitiative ?? 10}
+                onChange={(e) => handleOptionSet('defaultInitiative', parseInt(e.target.value) || 0)}
+              />
+            </label>
+            <label className="config-default-row">
+              <span>Moral par défaut</span>
+              <input
+                type="number"
+                min="0"
+                value={options.defaultMoral ?? 10}
+                onChange={(e) => handleOptionSet('defaultMoral', parseInt(e.target.value) || 0)}
+              />
             </label>
           </div>
 

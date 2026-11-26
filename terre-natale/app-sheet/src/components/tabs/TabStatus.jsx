@@ -15,6 +15,20 @@ import DATA from '../../data';
 import Section from '../common/Section';
 import { calculerPenaliteAjustement } from './TabInventaire';
 
+function getMagasin(arme) {
+  const cat = arme.categorie ?? 1;
+  if (arme.mecanique && arme.aFeu) return Math.max(1, 12 - 2 * cat);
+  if (arme.mecanique && arme.forme === 'distance') return 1;
+  return 0;
+}
+
+function getCoutRechargement(arme) {
+  if (!arme.mecanique) return null;
+  if (arme.aFeu && arme.dangereuse) return '3 ACTS + ACTR (ou 2 ACTS + ACTL + ACTR si accès rapide)';
+  if (arme.aFeu) return '2 ACTS + ACTR (ou ACTS + ACTL + ACTR si accès rapide)';
+  return '1 ACTS';
+}
+
 function TabStatus() {
   const { character, updateCharacter } = useCharacter();
   const calc = useCharacterCalculations(character);
@@ -62,26 +76,39 @@ function TabStatus() {
   // Calculs combat avec armure
   const inventaire = character.inventaire || [];
   const armureEquipee = inventaire.find(o => o.type === 'armure' && o.slot === 'armure');
-  const armureCat = armureEquipee ? (armureEquipee.categorie ?? 1) : 0;
+  const armurePorteeCat = armureEquipee ? (armureEquipee.categorie ?? 1) : 0;
   const armureQualite = armureEquipee ? (armureEquipee.qualite ?? 0) : 0;
+  const armureNatCat = character.infos?.armureNaturelleCategorie ?? 0;
+  const armureNatEquipee = (character.infos?.armureNaturelleEquipee ?? false) && armureNatCat > 0;
   const bonus = computeBonusConfig(character);
 
-  // Absorption = absorption armure (cat×3) + mCON (CON finale = CON + qualité armure)
+  // Stacking armure : plus haute catégorie = base, plus basse = bonus flat
+  let armureCat, armureBonusFlat = 0;
+  if (armureNatEquipee && armureEquipee) {
+    armureCat = Math.max(armureNatCat, armurePorteeCat);
+    armureBonusFlat = Math.min(armureNatCat, armurePorteeCat);
+  } else if (armureNatEquipee) {
+    armureCat = armureNatCat;
+  } else {
+    armureCat = armurePorteeCat;
+  }
+
+  // Absorption = absorption armure (cat×3 + bonus flat) + mCON (CON finale = CON + qualité armure)
   const conBase = getValeurTotale(character, 'CON');
   const conEffective = conBase + armureQualite;
   const mConEffective = calculerModificateur(conEffective);
-  const absorptionArmure = armureCat * 3;
+  const absorptionArmure = armureCat * 3 + armureBonusFlat;
   const absorptionTotale = absorptionArmure + mConEffective + (bonus.absorptionPhysique || 0);
 
-  // Résistance = résistance armure (cat) + bonus
-  const resistanceArmure = armureCat;
+  // Résistance = résistance armure (cat + bonus flat) + bonus
+  const resistanceArmure = armureCat + armureBonusFlat;
   const resistanceTotale = resistanceArmure + (bonus.resistancePhysique || 0);
 
-  // Protection physique = carac protection (5 + mSTA(STA + qualité armure)) + protection armure (cat) + bonus
+  // Protection physique = carac protection (5 + mSTA(STA + qualité armure)) + protection armure (cat + bonus flat) + bonus
   const staBase = getValeurTotale(character, 'STA');
   const mStaEffective = calculerModificateur(staBase + armureQualite);
   const protectionBase = 5 + mStaEffective + (bonus.protectionPhysique || 0);
-  const protectionArmure = armureCat;
+  const protectionArmure = armureCat + armureBonusFlat;
   const protectionTotale = protectionBase + protectionArmure;
 
   // Défenses passives physiques (attribut + qualité armure, -5 si choqué)
@@ -124,11 +151,26 @@ function TabStatus() {
     const modAtt = baseModJet + taille - gabarit - equilibre;
     const modDef = baseModJet - taille + gabarit - equilibre;
     const modTac = baseModJet - taille - gabarit + equilibre;
-    return { nom: arme.nom, nbDes, mod, attrId, qual, cat, precision, zoneActive, zonePassive, expertise, hate, modAtt, modDef, modTac };
+    const isMecanique = !!arme.mecanique;
+    const isAFeu = !!arme.aFeu;
+    const isDangereuse = !!arme.dangereuse;
+    const perforation = isAFeu ? cat * 2 : isMecanique ? cat : 0;
+    const bonusDegats = isDangereuse ? cat : 0;
+    const pctEnraiement = isDangereuse ? (5 + 3 * cat) : isAFeu ? (5 + 2 * cat) : isMecanique ? (5 + 1 * cat) : 0;
+    return { nom: arme.nom, nbDes, mod, attrId, qual, cat, precision, zoneActive, zonePassive, expertise, hate, modAtt, modDef, modTac, perforation, bonusDegats, pctEnraiement };
   };
+  const armeNatCat = character.infos?.armeNaturelleCategorie ?? 0;
+  const armeNatSlot = armeNatCat > 0 ? (character.infos?.armeNaturelleSlot ?? null) : null;
+  const armeNaturelle = armeNatSlot ? {
+    id: '__arme_naturelle__', nom: 'Arme naturelle', type: 'arme',
+    categorie: armeNatCat, qualite: 0, forme: 'contondant',
+    taille: 0, gabarit: 0, equilibre: 0, slot: armeNatSlot
+  } : null;
   const armeMainDir = inventaire.find(o => o.type === 'arme' && o.slot === 'mainDirectrice')
-    || inventaire.find(o => o.type === 'arme' && o.slot === 'deuxMains');
-  const armeMainNonDir = inventaire.find(o => o.type === 'arme' && o.slot === 'mainNonDirectrice');
+    || inventaire.find(o => o.type === 'arme' && o.slot === 'deuxMains')
+    || (armeNatSlot === 'mainDirectrice' || armeNatSlot === 'deuxMains' ? armeNaturelle : null);
+  const armeMainNonDir = inventaire.find(o => o.type === 'arme' && o.slot === 'mainNonDirectrice')
+    || (armeNatSlot === 'mainNonDirectrice' ? armeNaturelle : null);
   const degatsMainDir = calcArme(armeMainDir);
   const degatsMainNonDir = calcArme(armeMainNonDir);
 
@@ -555,6 +597,47 @@ function TabStatus() {
     });
   };
 
+  const handleTir = (armeId) => {
+    updateCharacter(prev => {
+      const inv = prev.inventaire || [];
+      const arme = inv.find(o => o.id === armeId);
+      if (!arme) return prev;
+      const mag = getMagasin(arme);
+      const actuel = arme.munitionsActuelles ?? mag;
+      if (actuel <= 0) return prev;
+      return {
+        ...prev,
+        inventaire: inv.map(o => o.id === armeId ? { ...o, munitionsActuelles: actuel - 1 } : o)
+      };
+    });
+  };
+
+  const handleRechargerStatus = (armeId) => {
+    updateCharacter(prev => {
+      const inv = [...(prev.inventaire || [])];
+      const armeIdx = inv.findIndex(o => o.id === armeId);
+      if (armeIdx === -1) return prev;
+      const arme = inv[armeIdx];
+      const mag = getMagasin(arme);
+      const actuel = arme.munitionsActuelles ?? mag;
+      const besoin = mag - actuel;
+      if (besoin <= 0) return prev;
+      const cat = arme.categorie ?? 1;
+      let restant = besoin;
+      const newInv = inv.map(o => {
+        if (restant <= 0 || o.type !== 'munition' || (o.categorie ?? 0) !== cat) return o;
+        const pris = Math.min(restant, o.quantite ?? 1);
+        restant -= pris;
+        const newQte = (o.quantite ?? 1) - pris;
+        return newQte > 0 ? { ...o, quantite: newQte } : null;
+      }).filter(Boolean);
+      const charged = besoin - restant;
+      const idx2 = newInv.findIndex(o => o.id === armeId);
+      if (idx2 !== -1) newInv[idx2] = { ...arme, munitionsActuelles: actuel + charged };
+      return { ...prev, inventaire: newInv };
+    });
+  };
+
   return (
     <div id="tab-status" className="tab-content active">
       {/* Récap État / Pénalités + Avatar */}
@@ -656,18 +739,43 @@ function TabStatus() {
                 </div>
               </div>
               {/* Arme main directrice / deux mains */}
-              {degatsMainDir && (
+              {degatsMainDir && (() => {
+                const magDir = getMagasin(armeMainDir);
+                const munDir = magDir > 0 ? (armeMainDir.munitionsActuelles ?? magDir) : 0;
+                const coutDir = getCoutRechargement(armeMainDir);
+                return (
                 <div className="status-bandeau-combat-row">
-                  <span className="status-recap-combat-label status-row-title">⚔ {degatsMainDir.nom} ({armeMainDir.slot === 'deuxMains' ? '2 mains' : 'main dir.'}){(armeMainDir.categorie ?? 1) * 5 > calc.poigne && <span className="inventaire-poids-warn" title="Poigne insuffisante : désavantagé à l'usage">&#x26A0;</span>}{surchargePhysique && <span className="inventaire-poids-warn" title="Encombrement dépassé : désavantagé">&#x26A0;</span>}</span>
+                  <span className="status-recap-combat-label status-row-title">
+                    ⚔ {degatsMainDir.nom} ({armeMainDir.slot === 'deuxMains' ? '2 mains' : 'main dir.'})
+                    {(armeMainDir.categorie ?? 1) * 5 > calc.poigne && <span className="inventaire-poids-warn" title="Poigne insuffisante : désavantagé à l'usage">&#x26A0;</span>}
+                    {surchargePhysique && <span className="inventaire-poids-warn" title="Encombrement dépassé : désavantagé">&#x26A0;</span>}
+                    {magDir > 0 && (
+                      <span className={`status-munitions-badge${munDir === 0 ? ' vide' : ''}`}>
+                        🔸 {munDir}/{magDir}
+                      </span>
+                    )}
+                    {magDir > 0 && (
+                      <button className="btn-status-recharger" onClick={() => handleRechargerStatus(armeMainDir.id)} title={`Recharger (${coutDir})`}>⬆</button>
+                    )}
+                  </span>
                   <div className="status-recap-combat-item">
                     <span className="status-recap-combat-label">Dégâts</span>
                     <span className="status-recap-combat-value">
-                      {degatsMainDir.nbDes}D8 {degatsMainDir.mod >= 0 ? `(+${degatsMainDir.mod})` : `(${degatsMainDir.mod})`}
+                      {degatsMainDir.nbDes}D8 {degatsMainDir.mod >= 0 ? `(+${degatsMainDir.mod})` : `(${degatsMainDir.mod})`}{degatsMainDir.bonusDegats > 0 ? ` +${degatsMainDir.bonusDegats}` : ''}
                     </span>
                     <span className="status-recap-combat-detail">
-                      ({degatsMainDir.attrId}{degatsMainDir.qual !== 0 ? ` Q${degatsMainDir.qual}` : ''})
+                      ({degatsMainDir.attrId}{degatsMainDir.qual !== 0 ? ` Q${degatsMainDir.qual}` : ''}{degatsMainDir.bonusDegats > 0 ? ', dangereuse' : ''})
                     </span>
                   </div>
+                  {degatsMainDir.perforation > 0 && (
+                    <div className="status-recap-combat-item">
+                      <span className="status-recap-combat-label">Perforation</span>
+                      <span className="status-recap-combat-value">{degatsMainDir.perforation}</span>
+                      {degatsMainDir.pctEnraiement > 0 && (
+                        <span className="status-recap-combat-detail">(enraiement {degatsMainDir.pctEnraiement}%)</span>
+                      )}
+                    </div>
+                  )}
                   <div className="status-recap-combat-item">
                     <span className="status-recap-combat-label">Précision</span>
                     <span className="status-recap-combat-value">{degatsMainDir.precision}</span>
@@ -690,20 +798,46 @@ function TabStatus() {
                     )}
                   </div>
                 </div>
-              )}
+                );
+              })()}
               {/* Arme main non directrice */}
-              {degatsMainNonDir && (
+              {degatsMainNonDir && (() => {
+                const magNonDir = getMagasin(armeMainNonDir);
+                const munNonDir = magNonDir > 0 ? (armeMainNonDir.munitionsActuelles ?? magNonDir) : 0;
+                const coutNonDir = getCoutRechargement(armeMainNonDir);
+                return (
                 <div className="status-bandeau-combat-row">
-                  <span className="status-recap-combat-label status-row-title">⚔ {degatsMainNonDir.nom} (main non dir.){(armeMainNonDir.categorie ?? 1) * 5 > calc.poigne && <span className="inventaire-poids-warn" title="Poigne insuffisante : désavantagé à l'usage">&#x26A0;</span>}{surchargePhysique && <span className="inventaire-poids-warn" title="Encombrement dépassé : désavantagé">&#x26A0;</span>}</span>
+                  <span className="status-recap-combat-label status-row-title">
+                    ⚔ {degatsMainNonDir.nom} (main non dir.)
+                    {(armeMainNonDir.categorie ?? 1) * 5 > calc.poigne && <span className="inventaire-poids-warn" title="Poigne insuffisante : désavantagé à l'usage">&#x26A0;</span>}
+                    {surchargePhysique && <span className="inventaire-poids-warn" title="Encombrement dépassé : désavantagé">&#x26A0;</span>}
+                    {magNonDir > 0 && (
+                      <span className={`status-munitions-badge${munNonDir === 0 ? ' vide' : ''}`}>
+                        🔸 {munNonDir}/{magNonDir}
+                      </span>
+                    )}
+                    {magNonDir > 0 && (
+                      <button className="btn-status-recharger" onClick={() => handleRechargerStatus(armeMainNonDir.id)} title={`Recharger (${coutNonDir})`}>⬆</button>
+                    )}
+                  </span>
                   <div className="status-recap-combat-item">
                     <span className="status-recap-combat-label">Dégâts</span>
                     <span className="status-recap-combat-value">
-                      {degatsMainNonDir.nbDes}D8 {degatsMainNonDir.mod >= 0 ? `(+${degatsMainNonDir.mod})` : `(${degatsMainNonDir.mod})`}
+                      {degatsMainNonDir.nbDes}D8 {degatsMainNonDir.mod >= 0 ? `(+${degatsMainNonDir.mod})` : `(${degatsMainNonDir.mod})`}{degatsMainNonDir.bonusDegats > 0 ? ` +${degatsMainNonDir.bonusDegats}` : ''}
                     </span>
                     <span className="status-recap-combat-detail">
-                      ({degatsMainNonDir.attrId}{degatsMainNonDir.qual !== 0 ? ` Q${degatsMainNonDir.qual}` : ''})
+                      ({degatsMainNonDir.attrId}{degatsMainNonDir.qual !== 0 ? ` Q${degatsMainNonDir.qual}` : ''}{degatsMainNonDir.bonusDegats > 0 ? ', dangereuse' : ''})
                     </span>
                   </div>
+                  {degatsMainNonDir.perforation > 0 && (
+                    <div className="status-recap-combat-item">
+                      <span className="status-recap-combat-label">Perforation</span>
+                      <span className="status-recap-combat-value">{degatsMainNonDir.perforation}</span>
+                      {degatsMainNonDir.pctEnraiement > 0 && (
+                        <span className="status-recap-combat-detail">(enraiement {degatsMainNonDir.pctEnraiement}%)</span>
+                      )}
+                    </div>
+                  )}
                   <div className="status-recap-combat-item">
                     <span className="status-recap-combat-label">Précision</span>
                     <span className="status-recap-combat-value">{degatsMainNonDir.precision}</span>
@@ -726,7 +860,8 @@ function TabStatus() {
                     )}
                   </div>
                 </div>
-              )}
+                );
+              })()}
             </div>
           )}
         </div>
@@ -877,6 +1012,26 @@ function TabStatus() {
               Soin Forcé
             </button>
           </div>
+          {(character.inventaire || []).some(o => o.slot && getMagasin(o) > 0) && (
+            <div className="status-actions-group">
+              <span className="status-actions-label">Munitions</span>
+              {(character.inventaire || []).filter(o => o.slot && getMagasin(o) > 0).map(arme => {
+                const mag = getMagasin(arme);
+                const munAct = arme.munitionsActuelles ?? mag;
+                return (
+                  <button
+                    key={arme.id}
+                    className={`btn-combat btn-tir${munAct === 0 ? ' btn-tir-vide' : ''}`}
+                    onClick={() => handleTir(arme.id)}
+                    disabled={munAct === 0}
+                    title={`${arme.nom} — ${munAct}/${mag} munitions`}
+                  >
+                    🔸 {arme.nom} [{munAct}/{mag}]
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="status-actions-group">
             <span className="status-actions-label">Scène</span>
             <button className="btn-scene" onClick={handleFinScene} title="Supprime temporaires et initiative">
@@ -1187,6 +1342,8 @@ function TabStatus() {
           resilience={calc.resilience}
           absPhys={absorptionTotale}
           absMent={absorptionMentale}
+          defaultInitiative={character.options?.defaultInitiative ?? 10}
+          defaultMoral={character.options?.defaultMoral ?? 10}
           onClose={() => setShowConfrontationModal(false)}
           onApply={applyConfrontation}
         />,
@@ -1198,6 +1355,7 @@ function TabStatus() {
         <NouveauTourModal
           absPhys={absorptionTotale}
           absMent={absorptionMentale}
+          defaultInitiative={character.options?.defaultInitiative ?? 10}
           onClose={() => setShowNouveauTourModal(false)}
           onApply={applyNouveauTour}
         />,
@@ -1510,9 +1668,9 @@ function EditModal({ value, max, onClose, onSave }) {
   );
 }
 
-function ConfrontationModal({ resilience, absPhys, absMent, onClose, onApply }) {
-  const [initiative, setInitiative] = useState(10);
-  const [moral, setMoral] = useState(10);
+function ConfrontationModal({ resilience, absPhys, absMent, defaultInitiative = 10, defaultMoral = 10, onClose, onApply }) {
+  const [initiativeStr, setInitiativeStr] = useState(String(defaultInitiative));
+  const [moralStr, setMoralStr] = useState(String(defaultMoral));
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -1521,6 +1679,8 @@ function ConfrontationModal({ resilience, absPhys, absMent, onClose, onApply }) 
   };
 
   const handleApply = () => {
+    const initiative = parseInt(initiativeStr) || 0;
+    const moral = parseInt(moralStr) || 0;
     onApply(initiative, Math.min(moral, resilience));
   };
 
@@ -1534,8 +1694,8 @@ function ConfrontationModal({ resilience, absPhys, absMent, onClose, onApply }) 
             <label>Initiative</label>
             <input
               type="number"
-              value={initiative}
-              onChange={(e) => setInitiative(parseInt(e.target.value) || 0)}
+              value={initiativeStr}
+              onChange={(e) => setInitiativeStr(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && document.getElementById('input-moral')?.focus()}
               min="0"
               autoFocus
@@ -1546,8 +1706,8 @@ function ConfrontationModal({ resilience, absPhys, absMent, onClose, onApply }) 
             <input
               id="input-moral"
               type="number"
-              value={moral}
-              onChange={(e) => setMoral(parseInt(e.target.value) || 0)}
+              value={moralStr}
+              onChange={(e) => setMoralStr(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleApply()}
               min="0"
               max={resilience}
@@ -1568,8 +1728,8 @@ function ConfrontationModal({ resilience, absPhys, absMent, onClose, onApply }) 
   );
 }
 
-function NouveauTourModal({ absPhys, absMent, onClose, onApply }) {
-  const [initiative, setInitiative] = useState(10);
+function NouveauTourModal({ absPhys, absMent, defaultInitiative = 10, onClose, onApply }) {
+  const [initiativeStr, setInitiativeStr] = useState(String(defaultInitiative));
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -1578,7 +1738,7 @@ function NouveauTourModal({ absPhys, absMent, onClose, onApply }) {
   };
 
   const handleApply = () => {
-    onApply(initiative);
+    onApply(parseInt(initiativeStr) || 0);
   };
 
   return (
@@ -1591,8 +1751,8 @@ function NouveauTourModal({ absPhys, absMent, onClose, onApply }) {
             <label>Initiative</label>
             <input
               type="number"
-              value={initiative}
-              onChange={(e) => setInitiative(parseInt(e.target.value) || 0)}
+              value={initiativeStr}
+              onChange={(e) => setInitiativeStr(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleApply()}
               min="0"
               autoFocus
@@ -1629,6 +1789,7 @@ function SubirDegatsModal({ resistanceTotale, resistanceMentale, resilience = 0,
   const [penetration, setPenetration] = useState(0);
   const [attrition, setAttrition]     = useState(0);
   const [deviation, setDeviation]         = useState(0);
+  const [catEncaissement, setCatEncaissement] = useState(0);
   const [aggravation, setAggravation]     = useState(0);
   const [categorieArme, setCategorieArme] = useState(0);
   const [precisionAtt, setPrecisionAtt]   = useState(0);
@@ -1658,16 +1819,19 @@ function SubirDegatsModal({ resistanceTotale, resistanceMentale, resilience = 0,
   const lesionType = isMental ? 'traumatisme' : 'blessure';
 
   // --- Flux des dégâts (absorption) ---
-  const effectiveResist = isDirect ? 0 : Math.max(0, resistance - penetration);
+  // Encaissement : +catEncaissement résistance, +catEncaissement×3 déviation
+  const resistanceAvecEnc = resistance + catEncaissement;
+  const deviationAvecEnc  = deviation + catEncaissement * 3;
+  const effectiveResist = isDirect ? 0 : Math.max(0, resistanceAvecEnc - penetration);
   const afterResist     = Math.max(0, degats - effectiveResist);
 
   // Perforation consomme d'abord la déviation, le reste s'applique sur PA/AM
-  const perforationSurDev   = isDirect ? 0 : Math.min(perforation, deviation);
-  const perforationRestante = isDirect ? 0 : Math.max(0, perforation - deviation);
+  const perforationSurDev   = isDirect ? 0 : Math.min(perforation, deviationAvecEnc);
+  const perforationRestante = isDirect ? 0 : Math.max(0, perforation - deviationAvecEnc);
 
   let rem = afterResist;
   const gardeAbsorbe       = isDirect ? 0 : Math.min(gardeAR?.actuel || 0, rem); rem -= gardeAbsorbe;
-  const deviationEffective = isDirect ? 0 : Math.max(0, deviation - perforationSurDev);
+  const deviationEffective = isDirect ? 0 : Math.max(0, deviationAvecEnc - perforationSurDev);
   const deviationAbsorbe   = isDirect ? 0 : Math.min(deviationEffective, rem);   rem -= deviationAbsorbe;
   const paEffective        = isDirect ? 0 : Math.max(0, (paAR?.actuel || 0) - perforationRestante);
   const paAbsorbe          = isDirect ? 0 : Math.min(paEffective, rem);           rem -= paAbsorbe;
@@ -1729,9 +1893,9 @@ function SubirDegatsModal({ resistanceTotale, resistanceMentale, resilience = 0,
   };
 
   const fluxRows = [
-    { label: 'Résistance',  absorbe: effectiveResist,  detail: isDirect ? 'ignorée (direct)' : `${resistance}${penetration > 0 ? ` − pén. ${penetration}` : ''}`, skip: isDirect },
+    { label: 'Résistance',  absorbe: effectiveResist,  detail: isDirect ? 'ignorée (direct)' : `${resistance}${catEncaissement > 0 ? ` + enc. ${catEncaissement}` : ''}${penetration > 0 ? ` − pén. ${penetration}` : ''}`, skip: isDirect },
     { label: 'Garde',       absorbe: gardeAbsorbe,     detail: `actuel ${gardeAR?.actuel ?? '—'}`, skip: isDirect || !gardeAR },
-    { label: 'Déviation',   absorbe: deviationAbsorbe, detail: `${deviation}${perforationSurDev > 0 ? ` − perf. ${perforationSurDev} = ${deviationEffective}` : ''}`, skip: isDirect || deviation === 0 },
+    { label: 'Déviation',   absorbe: deviationAbsorbe, detail: `${deviation}${catEncaissement > 0 ? ` + enc. ${catEncaissement * 3}` : ''}${perforationSurDev > 0 ? ` − perf. ${perforationSurDev} = ${deviationEffective}` : ''}`, skip: isDirect || deviationAvecEnc === 0 },
     { label: paLabel,       absorbe: paAbsorbe,        detail: `actuel ${paAR?.actuel ?? '—'}${perforationRestante > 0 ? ` − perf. ${perforationRestante}` : ''}`, skip: isDirect || !paAR },
     { label: 'Moral',       absorbe: moralAbsorbe,     detail: `actuel ${moralAR?.actuel ?? '—'}`, skip: isDirect || !moralAR },
     { label: 'PE',          absorbe: peAbsorbe,        detail: `actuel ${peActuel}, max EQU ${equilibre}`, skip: isDirect },
@@ -1807,6 +1971,11 @@ function SubirDegatsModal({ resistanceTotale, resistanceMentale, resilience = 0,
                   <label>Déviation</label>
                   <input type="number" className="info-input" min="0" value={deviation}
                     onChange={e => setDeviation(parseInt(e.target.value) || 0)} />
+                </div>
+                <div className="info-field">
+                  <label title="+1 résistance, +3 déviation par catégorie">Cat. encaissement</label>
+                  <input type="number" className="info-input" min="0" value={catEncaissement}
+                    onChange={e => setCatEncaissement(parseInt(e.target.value) || 0)} />
                 </div>
               </div>
             </div>

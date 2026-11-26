@@ -455,6 +455,7 @@ export function useCharacterCalculations(character, castes = DATA.castes) {
     const characterTraits = character.traits || [];
     let ppDesavantages = 0;
     characterTraits.forEach(ct => {
+      if (ct.actif === false) return;
       const traitInfo = ct.custom ? ct : DATA.traits.find(t => t.id === ct.id);
       if (traitInfo && traitInfo.type === 'desavantage') {
         ppDesavantages += ct.rang * (traitInfo.coutPP || 1);
@@ -469,6 +470,7 @@ export function useCharacterCalculations(character, castes = DATA.castes) {
     const TYPES_PP = ['avantage_majeur', 'avantage_archetype', 'avantage'];
     let ppUtilises = 0;
     characterTraits.forEach(ct => {
+      if (ct.actif === false) return;
       const traitInfo = ct.custom ? ct : DATA.traits.find(t => t.id === ct.id);
       if (traitInfo && TYPES_PP.includes(traitInfo.type)) {
         ppUtilises += ct.rang * (traitInfo.coutPP || 1);

@@ -172,6 +172,12 @@ function AppContent() {
     setSyncStatus(null);
   }, [pullFromDashboard, refreshCurrentCharacter]);
 
+  // Titre onglet navigateur
+  useEffect(() => {
+    const nom = character?.infos?.nom?.trim();
+    document.title = nom ? `Terre Natale — ${nom}` : 'Terre Natale';
+  }, [character?.infos?.nom]);
+
   // Sync auto toutes les 30s — surface les conflits dans l'UI
   useEffect(() => {
     if (!syncEnabled || !dashboardUrl || !character) return;
@@ -215,7 +221,12 @@ function AppContent() {
   return (
     <div className="container">
       <header>
-        <h1><span className="title-symbol">Ͽ</span> Terre Natale</h1>
+        <h1>
+          <span className="title-symbol">Ͽ</span> Terre Natale
+          {character?.infos?.nom?.trim() && (
+            <span className="title-character-name"> — {character.infos.nom.trim()}</span>
+          )}
+        </h1>
         <div className="header-actions">
           <button onClick={() => setShowCharSelect(true)} title="Changer de personnage">Personnages</button>
           <button onClick={exportCharacter} title="Exporter en JSON">Exporter</button>

@@ -615,11 +615,13 @@ Lancer un explosif utilise la compétence **Armes Explosives (PER)**, groupe **A
 | Nom | Prix | Description / effet | Encombrement / notes |
 | --- | --- | --- | --- |
 | Lunettes | 5 🪙 | Bnleh ? | ¼ 📦 |
-| + Steam | +10 🪙 | Permet de contrôler le steam. 1 Charge par heure. Le bonus d’ajustement est ajouté aux tests comme s’il s’agit d’un outil. Peut être pris plusieurs fois, doublant ainsi la portée à chaque fois, qui est de 5+mLOG mètres au départ. |  |
+| + Steam | +10 🪙 | Permet de contrôler le steam. 1 Charge par heure. Le bonus d’ajustement est ajouté aux tests comme s’il s’agit d’un outil. Portée d’opération : 10 + mPER mètres. |  |
+| + Portée étendue | +10 🪙 | Augmente la portée d’opération des lunettes steam de 5 mètres. Peut être pris plusieurs fois. Requiert *+ Steam*. |  |
 | + Longue vue | +5 🪙 | Réduit malus pour percevoir les détails de loin de 2 par niveau de qualité. 1 Charge par scène/usage. |  |
 | + Thermique | +8 🪙 | Réduit malus pour percevoir les êtes vivants dans le noir de 2 par niveau de qualité. 1 Charge par scène/usage. |  |
 | + Vision | +6 🪙 | Bonus aux tests de perception visuelle de 2 par niveau de qualité. 1 Charge par scène/usage. |  |
-| Charge Steam | 3 🪙 | Recharge pour les améliorations et gadgets technologiques. | ¼ 📦 |
+| Charge Steam | 3 🪙 | Recharge une utilisation d'une amélioration ou d'un gadget technologique. | ¼ 📦 |
+| Batterie Steam | 6 🪙 | Recharge l'autonomie d'un appareil (automate, drône, etc). La qualité de la batterie doit être identique à celle de l'appareil rechargé. La qualité modifie le prix comme pour tout objet. | ¼ 📦 |
 | Lampe Steam | 8 🪙 | Permet de voir dans le noir en réduisant les pénalités de 2 par niveau de qualité. 1 Charge par heure. | ½ 📦 |
 | Gantelet Steam | 15 🪙 | Peut contenir 1 + niveau de qualité charges steams, utilisable pour n’importe quel équipement sans délai. | 1 📦 |
 | Bottes Steam | 20 🪙 | Customisables. | 2 📦 |
@@ -648,6 +650,8 @@ Les boucliers d'énergie sont des [objets technologiques complexes](../steam-ext
 
 Les drônes sont la forme légère des automates : miniaturisés et discrets, conçus pour la surveillance et la mobilité. Leur core est **intégré** (non remplaçable). Les attributs du corps ont une valeur de base de **8** (élevé, +3/Q), **6** (moyen, +2/Q) ou **4** (faible, +1/Q) selon la configuration du modèle — la distribution entre ces tiers est choisie à la construction. Stature et Taille de base = 4 + Catégorie × 2.
 
+À la construction, choisir l'armement intégré du drône : **mêlée** (arme naturelle, catégorie 1) ou **tir** (arme de tir intégrée, catégorie 1). Ces deux modes sont exclusifs par défaut — un drône ne peut pas disposer des deux sans l'amélioration *Double armement*.
+
 | Châssis | Prix | Catégorie | Stature / Taille | Énergie (base) | Autonomie (base) | Gabarit |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Drône Léger | 30 🪙 | 0 | 4 / 4 | 6 | 16 | Papillon |
@@ -666,8 +670,9 @@ Les drônes sont la forme légère des automates : miniaturisés et discrets, co
 | + Fiable | 20 🪙 | Solidité +2. Difficulté de réparation réduite de 2. |
 | + Absorption renforcée | 20 🪙 | Absorption +2. Peut être pris plusieurs fois. |
 | + Protection renforcée | 20 🪙 | Protection +2. Peut être pris plusieurs fois. |
-| + Arme naturelle | 20 🪙 | Catégorie de l’arme naturelle +1 (avec les pénalités associées). |
+| + Arme naturelle | 20 🪙 | Catégorie de l’arme naturelle (mêlée) +1 (avec les pénalités associées). |
 | + Armure naturelle | 30 🪙 | Catégorie de l’armure naturelle +1 (avec les pénalités associées). |
+| + Double armement | 30 🪙 | Le drône dispose à la fois de son armement mêlée et de son armement de tir, et peut alterner librement entre les deux. |
 | + Stature | 15 🪙 | Stature +1. Maximum une fois. |
 | + Taille | 15 🪙 | Taille +1. Maximum une fois. |
 | + Déployable | ×2 | Peut être déployé ou rétracté à volonté, instantanément. Non déployé, encombrement ÷ 2. |

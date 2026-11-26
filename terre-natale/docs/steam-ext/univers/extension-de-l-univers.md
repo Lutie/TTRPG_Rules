@@ -70,12 +70,12 @@ Description : Les sciences mécatroniques se concentrent toutes sur une mécaniq
 
 #### Steam
 
-Compétences : Percevoir (LOG), Voir (INT), Aider (SAG), Agir (VOL), Fuir (RUS), Imposer (CHA).
+Compétences : Percevoir (LOG), Analyser (INT), Aider (SAG), Agir (VOL), Fuir (RUS), Imposer (CHA).
 
 Description : Le steam est accessible à ceux qui en ont la connaissance et la maitrise. Accéder au steam c’est être capable de manipuler l’aether afin de le configurer, etc… C’est aussi important pour l’utilisateur que pour ceux qui veulent nuire à l’usage des constructions qui tournent à l’aide de cette technologie.
 
 - Percevoir le steam est une première étape obligatoire afin de pouvoir être en mesure de voir le circuit steam d’une machine.
-- Voir le steam permet d’obtenir des informations sur les différents nœuds d’un circuit steam.
+- Analyser le steam permet d’obtenir des informations détaillées sur les nœuds, programmes et configurations d’un circuit steam ciblé.
 - Aider le steam permet de réparer ou renforcer un nœud steam.
 - Agir sur le steam permet d’attaquer ou affaibilir un nœud steam.
 - Fuir le steam permet à l’utilisateur d’éviter les attaques directes ou à sortir du circuit.

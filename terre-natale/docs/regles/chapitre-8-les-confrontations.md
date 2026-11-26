@@ -627,7 +627,7 @@ La guérison naturelle de la vitalité ou de la spiritualité se fait au rythme 
 
 Les dégâts temporaires affectent d’abord l’endurance, peu importe leur nature.
 
-L’endurance ne peut devenir négative que par l’**attrition** — les dégâts temporaires normaux ne font jamais passer l’endurance sous 0. Lorsque l’endurance atteint 0 le personnage est « choqué » (défense passive : 10 + mATT). Si l’endurance atteint sa valeur maximale dans le négatif (uniquement par attrition), le personnage est KO.
+L’endurance ne peut pas devenir négative — les dégâts temporaires normaux comme l’attrition s’arrêtent à 0. Lorsque l’endurance atteint 0 le personnage est « choqué » (défense passive : 10 + mATT). Les points d’attrition excédentaires se convertissent en dégâts permanents au prorata de 3 pour +1 (voir *L’Attrition* ci-dessous).
 
 La guérison naturelle de l’endurance se fait à chaque fin de scène et à raison de l’ensemble des points.
 
@@ -656,9 +656,9 @@ Les dégâts normaux représentent le mode d’attribution par défaut : Sauf co
 Évidemment des dégâts ne peuvent pas être négatifs et ne peuvent donc pas soigner un individu (sauf dans le cas d’une absorption) etc… La logique prévaut sur les règles dans ce genre de cas.
 
 !!! note "Note"
-    - **Attrition.** Ce bonus augmente les dégâts temporaires infligés par le personnage.
+    - **Attrition.** Fait perdre des PE à la cible (1:1) ; les points excédentaires se convertissent en dégâts permanents (3 pour +1).
     - **Résistance à l’attrition.** Réduit les dégâts temporaires (attrition) reçus par le personnage.
-    - **Perforation.** Ce bonus réduit l’absorption des cibles du personnage.
+    - **Perforation.** Fait perdre des PA à la cible (1:1) ; les points excédentaires se convertissent en dégâts permanents (3 pour +1).
     - **Pénétration.** Si l’attaque n’est pas défendue alors la pénétration augmente directement les dégâts permanents.
     - **Protection.** Ce bonus augmente l'absorption physique ou mentale du personnage (ses PA disponibles) et divise la gravité brute pour obtenir le niveau de gravité des lésions subies.
     - **Aggravation.** Ce bonus augmente la gravité brute des lésions infligées par le personnage. L'Aggravation de base correspond au modificateur de DEX de l'attaquant.
@@ -1142,11 +1142,11 @@ Les armes mécaniques possèdent une puissance (en attaque) équivalente à leur
 
 #### La Perforation
 
-La perforation est la faculté permettant d’ignorer une partie de l’absorption adverse.
+La perforation est la faculté permettant de faire perdre des PA à la cible. Chaque point de perforation retire 1 PA à la cible (sans pouvoir les rendre négatifs). Les points de perforation excédentaires — ceux qui n’ont pu être absorbés faute de PA suffisants — se convertissent en dégâts permanents supplémentaires, au prorata de 3 points excédentaires pour +1 dégât permanent.
 
 #### L’Attrition
 
-L’attrition est un mot clé désignant la faculté à accroître les dégâts temporaires d’une attaque. L’attrition c’est le fait d’user les défenses, d’affaiblir ou d’affaiblissement. Lorsqu’une attaque profite d’attrition et qu’elle touche la cible, la cible perd autant d’endurance, qui peut tout à fait passer dans le négatif de cette manière. Pour qu’une cible soit considérée comme touche il suffit que l’attaque dépasse la défense passive ET que la cible n’est pas réussie une action d’esquive (tout autre action de défense ne comptant pas, puisqu’elles reviennent à encaisser le coup et non à l’éviter).
+L’attrition est un mot clé désignant la faculté à accroître les dégâts temporaires d’une attaque. Lorsqu’une attaque profite d’attrition et qu’elle touche la cible, la cible perd autant de PE (endurance), tant qu’il en reste. Les points d’attrition excédentaires — ceux qui n’ont pu être absorbés faute d’endurance suffisante — se convertissent en dégâts permanents supplémentaires, au prorata de 3 points excédentaires pour +1 dégât permanent. Pour qu’une cible soit considérée comme touchée il suffit que l’attaque dépasse la défense passive ET que la cible n’ait pas réussi une action d’esquive (tout autre action de défense ne comptant pas, puisqu’elles reviennent à encaisser le coup et non à l’éviter).
 
 
 #### La Pénétration
@@ -1553,17 +1553,25 @@ Les armes de jet suivent les mêmes bandes générales que les armes de tir : el
 
 Une arme de jet est un outil adapté aux actions tactiques à distance lorsque sa forme permet logiquement de produire l’effet recherché. Elle n’est alors pas considérée comme une arme improvisée. Une bolas peut ainsi servir à renverser ou entraver, un filet à contrôler et un projectile tranchant à désarmer ou couper un élément accessible. Le MJ reste juge de la compatibilité entre l’arme et la tactique entreprise.
 
+### Spécialisation des armes
+
+Certaines armes sont conçues pour exceller dans un type d’action précis, au détriment des autres. Une arme **spécialisée** ajoute **+1 dé** aux jets de l’action pour laquelle elle est taillée, et retire **-1 dé** à tous les autres jets réalisés avec elle. Une arme **très spécialisée** porte ces modificateurs à **+2 / -2**.
+
+La spécialisation peut cibler un type d’action général (attaque, défense, tactique) ou une action spécifique (blocage, parade, etc.).
+
 ### Le Cas des boucliers
 
 Les mains gauches sont des armes disposant de la propriété « bouclier ».
 
-Tous les « boucliers » sont sujets aux règles suivantes :
+**Le bouclier est très spécialisé dans les blocages (+2 / -2).** Ses dés supplémentaires reflètent sa surface et son angle idéal pour intercepter les coups, non une catégorie plus haute — la charge et la poigne restent celles de sa catégorie réelle.
 
-- La catégorie des actions de défense (avec le bouclier) est augmentée de 2.
-- La catégorie des actions d’attaque (avec le bouclier) est réduite de 2.
-- Le bouclier n’est pas affecté par les pénalités de répétition.
-- Le fait d’être équipé d’un bouclier (levé et prêt à l’usage) accorde un bonus de défense passive contre les attaques à distances (peu importe sur quel attribut le test est réalisé/s’attaque) équivalant à la Catégorie du bouclier. Ce bonus ne s’applique pas aux défenses actives.
+Les boucliers sont en outre soumis aux règles suivantes :
+
+- Le bouclier n’est pas affecté par les pénalités de répétition pour les blocages.
+- Le fait d’être équipé d’un bouclier (levé et prêt à l’usage) accorde un bonus de défense passive contre les attaques à distance équivalant à la catégorie du bouclier. Ce bonus ne s’applique pas aux défenses actives.
 - L’action « monter ses défenses » reçoit un bonus de +2 lorsqu’elle est réalisée à l’aide d’un bouclier.
+
+**La main gauche est spécialisée dans les parades (+1 / -1).** Elle est maniée en complément d’une arme principale pour intercepter et dévier les coups entrants plutôt que pour frapper.
 
 !!! note "Note"
     Concernant le bonus de défense passive à distance, on considère que par défaut le personnage se défend des dangers qui lui font face. Ce bonus est donc à considérer dans le cas où une attaque provient de cette direction (considérez une couverture à 180° devant le personnage). Bien entendu, le personnage peut à tout moment orienter son bouclier dans une direction donnée (action libre) afin de couvrir une nouvelle direction.

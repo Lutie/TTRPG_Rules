@@ -43,9 +43,9 @@ Les ressources fondamentales sont certes moins cruciales que les primordiales ma
 L’Endurance mesure la hargne et la ténacité générale d’un personnage.
 
 - L’endurance absorbe tous les types de dégâts au prorata de **1 pour 1**.
-- L’endurance ne peut devenir négative que par l’**attrition** d’une attaque — les dégâts normaux ne font jamais passer l’endurance sous 0.
+- L’endurance ne peut pas devenir négative ; les dégâts normaux comme l’attrition s’arrêtent à 0.
 - À tout moment si l’Endurance du personnage atteint une valeur égale ou inférieure à 0 ce dernier est « choqué » : Ses défenses passives chutent (elles passent de 15 + mATT à 10 + mATT).
-- Si l’endurance atteint dans le négatif sa propre valeur maximale actuelle, le personnage est KO.
+- Les points d’attrition excédentaires (au-delà de ce que l’endurance peut absorber) se convertissent en dégâts permanents au prorata de 3 pour +1.
 - L’endurance n’existe qu’en confrontation et dure le temps d’une scène. Un repos court suffit à la récupérer intégralement.
 
 - Endurance = Équilibre × 2.
