@@ -4656,6 +4656,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#portee-doperation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portée d'opération
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sequence-dintervention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Séquence d'intervention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#actions-steam" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4666,6 +4688,28 @@
   
     <nav class="md-nav" aria-label="Actions Steam">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#percevoir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Percevoir ◆◇
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analyser ◆◇
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#desactiver" class="md-nav__link">
@@ -7154,6 +7198,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#portee-doperation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portée d'opération
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sequence-dintervention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Séquence d'intervention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#actions-steam" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7164,6 +7230,28 @@
   
     <nav class="md-nav" aria-label="Actions Steam">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#percevoir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Percevoir ◆◇
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analyser ◆◇
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#desactiver" class="md-nav__link">
@@ -7247,12 +7335,34 @@
 <li>La compétence <strong>Steam</strong> (au moins un domaine), accessible uniquement avec une formation en sciences technologiques.</li>
 </ul>
 <p>La catégorie des lunettes équipées détermine la puissance maximale des actions réalisables.</p>
+<h3 id="portee-doperation">Portée d'opération</h3>
+<p>Un opérateur peut interagir avec tout système steam situé à une distance maximale de <strong>10 + modificateur de PER</strong> mètres. Les lunettes équipées de l'amélioration <em>Portée étendue</em> augmentent cette portée de 5 mètres par niveau.</p>
+<h3 id="sequence-dintervention">Séquence d'intervention</h3>
+<p>L'interaction steam suit généralement cette séquence :</p>
+<ol>
+<li><strong>Percevoir</strong> — détecter la présence de systèmes steam à portée.</li>
+<li><strong>Analyser</strong> — obtenir des informations détaillées sur le système ciblé.</li>
+<li><strong>Agir</strong> — interagir activement : désactiver, lancer un programme, etc.</li>
+</ol>
+<p>Les étapes 1 et 2 peuvent être omises si le système est déjà connu de l'opérateur.</p>
 <h3 id="actions-steam">Actions Steam</h3>
 <p>Toutes les actions steam partagent les caractéristiques suivantes :</p>
 <ul>
 <li><strong>Coût</strong> : 2 PS</li>
 <li><strong>Attribut principal</strong> : Logique (LOG)</li>
 </ul>
+<h4 id="percevoir">Percevoir ◆◇</h4>
+<p>Détecte la présence de systèmes steam dans la zone de portée de l'opérateur.</p>
+<p><strong>Action :</strong> ACTS + ACTL</p>
+<p><strong>Test :</strong> Dés + Steam (G) + Percevoir (C) + modificateur de LOG (A) contre une évaluation (difficulté 10 par défaut, plus élevée pour les systèmes camouflés ou protégés).</p>
+<p><strong>Effet :</strong> En cas de réussite, l'opérateur identifie la présence et la localisation approximative de tout système steam à portée. Le DR peut révéler des informations supplémentaires : nombre de systèmes, type général, niveau de charge.</p>
+<p><strong>Règle spéciale :</strong> Habitude (Steam).</p>
+<h4 id="analyser">Analyser ◆◇</h4>
+<p>Analyse en détail un système steam identifié : fonctionnement, programmes actifs, améliorations embarquées, niveau de sécurité, failles éventuelles.</p>
+<p><strong>Action :</strong> ACTS + ACTL</p>
+<p><strong>Test :</strong> Dés + Steam (G) + Analyser (C) + modificateur de LOG (A) contre une évaluation (difficulté 10 par défaut).</p>
+<p><strong>Effet :</strong> En cas de réussite, l'opérateur obtient des informations précises sur le système ciblé. Le DR détermine la profondeur de l'analyse : programmes actifs, améliorations, failles exploitables, paramètres modifiables. Sur un automate ou un travailleur, peut également fournir des données tactiques.</p>
+<p><strong>Règle spéciale :</strong> Habitude (Steam).</p>
 <h4 id="desactiver">Désactiver ◆</h4>
 <p>Neutralise tout ou partie des fonctionnalités d'un système technologique.</p>
 <p><strong>Test :</strong> Dés + Steam (G) + Agir (C) + modificateur de LOG (A) contre la difficulté passive de la cible :</p>
@@ -7288,7 +7398,7 @@
 <p>Les manœuvres standards des confrontations s'appliquent au combat steam. Des manœuvres propres au steam s'y ajoutent.</p>
 <p><em>(Voir le compendium des manœuvres pour la liste complète.)</em></p>
 <h3 id="programmes">Programmes</h3>
-<p>Les programmes sont des capacités spécialisées du steam. Ils fonctionnent comme les manœuvres : chaque programme connu occupe un <strong>emplacement de mémoire</strong> et coûte <strong>2 PS</strong> à l'utilisation.</p>
+<p>Les programmes sont des capacités spécialisées du steam. Ils fonctionnent comme des manœuvres associées à l'action <strong>Agir</strong> : leur coût en action et en PS est celui de cette action. Chaque programme connu occupe un <strong>emplacement de mémoire</strong>.</p>
 <p>Le test est toujours réalisé contre une <strong>évaluation</strong> (seuil fixe indiqué ci-dessous). DR désigne le degré de réussite obtenu (1 par tranche de 5 au-dessus du seuil).</p>
 <table>
 <thead>
@@ -7302,7 +7412,12 @@
 <tr>
 <td><strong>Hacker</strong></td>
 <td>10</td>
-<td>Désactive DR améliorations « techno » de la cible.</td>
+<td>Pénètre le circuit de la cible et supprime DR programmes ou améliorations « techno ».</td>
+</tr>
+<tr>
+<td><strong>Réécrire</strong></td>
+<td>10</td>
+<td>Modifie DR paramètres logiquement alterables d'un programme ciblé (conditions d'accès, autorisations, comportement, etc). La cible doit avoir été préalablement analysée.</td>
 </tr>
 <tr>
 <td><strong>Booster</strong></td>
