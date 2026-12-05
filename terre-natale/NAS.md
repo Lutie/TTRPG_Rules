@@ -11,14 +11,14 @@ ssh Lutie@192.168.1.21
 ```bash
 cd /volume1/TTRPG_Rules/terre-natale
 git pull
-docker compose up -d --build
+sudo docker compose up -d --build
 ```
 
 Pour ne rebuilder qu'une seule app :
 
 ```bash
-docker compose up -d --build app-dash
-docker compose up -d --build app-sheet
+sudo docker compose up -d --build app-dash
+sudo docker compose up -d --build app-sheet
 ```
 
 ## Accès local
