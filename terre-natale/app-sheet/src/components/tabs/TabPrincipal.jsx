@@ -957,6 +957,7 @@ function EntrainementsSection({ character, updateCharacter }) {
 
 function SauvegardesSection({ calc, character }) {
   const bonus = computeBonusConfig(character);
+  const formatMod = (val) => val >= 0 ? `+${val}` : `${val}`;
   return (
     <Section title="Sauvegardes">
       <div className="sauvegardes-grid">
@@ -965,9 +966,11 @@ function SauvegardesSection({ calc, character }) {
           const baseMod = Array.isArray(sauv.attribut)
             ? Math.max(...sauv.attribut.map(a => calc.getMod(a)))
             : calc.getMod(sauv.attribut);
-          const mod = baseMod + (bonus[`sauvegarde_${sauv.id}`] || 0);
           const estMajeure = calc.caste?.sauvegardesMajeures?.includes(sauv.nom);
           const estMineure = calc.caste?.sauvegardesMineures?.includes(sauv.nom);
+          const bs = calc.progressionInfo?.bonusSauvegarde || { maj: 0, min: 0, hors: 0 };
+          const casteSaveBonus = estMajeure ? bs.maj : estMineure ? bs.min : bs.hors;
+          const mod = baseMod + (bonus[`sauvegarde_${sauv.id}`] || 0) + casteSaveBonus;
           let typeClass = '';
           if (estMajeure) typeClass = 'majeure';
           else if (estMineure) typeClass = 'mineure';

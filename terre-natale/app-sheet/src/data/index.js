@@ -361,7 +361,7 @@ export const temperaments = [...comportements, ...caracteres];
 // Progression de caste
 export const casteProgression = [
   {
-    rang: 1, titre: "Apprenti", reqXp: 50, reqAptitude: 7, bonusEquilibre: 0, pa: 7,
+    rang: 1, titre: "Apprenti", reqXp: 50, reqAptitude: 7, bonusEquilibre: 0, pa: 7, bonusSauvegarde: { maj: 2, min: 1, hors: 0 },
     maxAttrCaste: 18, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Privilège de Caste", description: "Le personnage peut désormais faire appel au privilège de sa caste. Il peut donc dépenser autant de PC que le « privilège PC max » associé à son rang dans les situations couverts par le dit privilège." },
@@ -370,7 +370,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 2, titre: "Apprenti +", reqXp: 100, reqAptitude: 9, bonusEquilibre: 1, pa: 8,
+    rang: 2, titre: "Apprenti +", reqXp: 100, reqAptitude: 9, bonusEquilibre: 1, pa: 8, bonusSauvegarde: { maj: 2, min: 1, hors: 0 },
     maxAttrCaste: 19, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Entrainement de Caste (1)", description: "Reçoit un rang dans le trait d'entraînement associé à la caste." },
@@ -378,7 +378,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 3, titre: "Compagnon", reqXp: 200, reqAptitude: 11, bonusEquilibre: 1, pa: 9,
+    rang: 3, titre: "Compagnon", reqXp: 200, reqAptitude: 11, bonusEquilibre: 1, pa: 9, bonusSauvegarde: { maj: 3, min: 1, hors: 0 },
     maxAttrCaste: 19, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "1er Trait de Caste", description: "Donne le 1er trait de la Caste." },
@@ -386,7 +386,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 4, titre: "Compagnon +", reqXp: 370, reqAptitude: 13, bonusEquilibre: 2, pa: 10,
+    rang: 4, titre: "Compagnon +", reqXp: 370, reqAptitude: 13, bonusEquilibre: 2, pa: 10, bonusSauvegarde: { maj: 3, min: 2, hors: 0 },
     maxAttrCaste: 19, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Entrainement de Caste (2)", description: "Reçoit un rang supplémentaire dans le trait d'entraînement associé." },
@@ -395,7 +395,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 5, titre: "Expert", reqXp: 550, reqAptitude: 17, bonusEquilibre: 2, pa: 11,
+    rang: 5, titre: "Expert", reqXp: 550, reqAptitude: 17, bonusEquilibre: 2, pa: 11, bonusSauvegarde: { maj: 3, min: 2, hors: 1 },
     maxAttrCaste: 20, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Point de Personnage +1", description: "Le personnage reçoit 1 PP supplémentaire." },
@@ -404,7 +404,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 6, titre: "Expert +", reqXp: 700, reqAptitude: 21, bonusEquilibre: 3, pa: 12,
+    rang: 6, titre: "Expert +", reqXp: 700, reqAptitude: 21, bonusEquilibre: 3, pa: 12, bonusSauvegarde: { maj: 4, min: 2, hors: 1 },
     maxAttrCaste: 20, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Entrainement de Caste (3)", description: "Reçoit un rang supplémentaire dans le trait d'entraînement associé." },
@@ -412,7 +412,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 7, titre: "Maître", reqXp: 950, reqAptitude: 25, bonusEquilibre: 3, pa: 13,
+    rang: 7, titre: "Maître", reqXp: 950, reqAptitude: 25, bonusEquilibre: 3, pa: 13, bonusSauvegarde: { maj: 4, min: 2, hors: 1 },
     maxAttrCaste: 20, maxCompetence: 4, maxGroupe: 2,
     avantages: [
       { nom: "Point de Personnage +1", description: "Le personnage reçoit 1 PP supplémentaire." },
@@ -421,7 +421,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 8, titre: "Maître +", reqXp: 1250, reqAptitude: 29, bonusEquilibre: 4, pa: 14,
+    rang: 8, titre: "Maître +", reqXp: 1250, reqAptitude: 29, bonusEquilibre: 4, pa: 14, bonusSauvegarde: { maj: 4, min: 3, hors: 1 },
     maxAttrCaste: 21, maxCompetence: 5, maxGroupe: 2,
     avantages: [
       { nom: "Action de Caste améliorée", description: "Version améliorée de l'action de caste, ou action d'une caste partageant des attributs." },
@@ -429,7 +429,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 9, titre: "Grand Maître", reqXp: 1600, reqAptitude: 33, bonusEquilibre: 4, pa: 15,
+    rang: 9, titre: "Grand Maître", reqXp: 1600, reqAptitude: 33, bonusEquilibre: 4, pa: 15, bonusSauvegarde: { maj: 5, min: 3, hors: 1 },
     maxAttrCaste: 21, maxCompetence: 5, maxGroupe: 2,
     avantages: [
       { nom: "Point de Personnage +1", description: "Le personnage reçoit 1 PP supplémentaire." },
@@ -437,7 +437,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 10, titre: "Grand Maître +", reqXp: 2000, reqAptitude: 37, bonusEquilibre: 5, pa: 16,
+    rang: 10, titre: "Grand Maître +", reqXp: 2000, reqAptitude: 37, bonusEquilibre: 5, pa: 16, bonusSauvegarde: { maj: 5, min: 3, hors: 2 },
     maxAttrCaste: 21, maxCompetence: 5, maxGroupe: 2,
     avantages: [
       { nom: "Récupération Supérieure (+1)", description: "La récupération du personnage est améliorée de 1." },
@@ -445,7 +445,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 11, titre: "Sommité", reqXp: 2400, reqAptitude: 42, bonusEquilibre: 5, pa: 17,
+    rang: 11, titre: "Sommité", reqXp: 2400, reqAptitude: 42, bonusEquilibre: 5, pa: 17, bonusSauvegarde: { maj: 5, min: 3, hors: 2 },
     maxAttrCaste: 22, maxCompetence: 5, maxGroupe: 2,
     avantages: [
       { nom: "Point de Personnage +1", description: "Le personnage reçoit 1 PP supplémentaire." },
@@ -453,7 +453,7 @@ export const casteProgression = [
     ]
   },
   {
-    rang: 12, titre: "Sommité +", reqXp: 2800, reqAptitude: 47, bonusEquilibre: 6, pa: 18,
+    rang: 12, titre: "Sommité +", reqXp: 2800, reqAptitude: 47, bonusEquilibre: 6, pa: 18, bonusSauvegarde: { maj: 6, min: 4, hors: 2 },
     maxAttrCaste: 22, maxCompetence: 5, maxGroupe: 3,
     avantages: [
       { nom: "Groupes supérieurs", description: "Le personnage peut apprendre ses groupes jusqu'au rang 3." },
