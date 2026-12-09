@@ -32,7 +32,7 @@ Un test qualifié est un test qui applique le modificateur de l’attribut ET le
 
 ### Les Tests de sauvegarde
 
-Un test de sauvegarde est un test qui applique le modificateur de l’attribut auxquels on ajoute les ajustements liés au rang de la caste du personnage. Les tests de sauvegarde sont des tests passifs.
+Un test de sauvegarde est un test qui applique le modificateur de l’attribut, auquel on ajoute directement le bonus de sauvegarde lié au rang de la caste du personnage (majeure, mineure ou hors caste selon la sauvegarde). Les tests de sauvegarde sont des tests passifs.
 
 ### Tests Actifs et Tests Passifs
 

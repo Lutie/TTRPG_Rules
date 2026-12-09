@@ -87,3 +87,57 @@ Lorsqu’une action est utilisée dans sa version de joute, son groupe, sa comp�
 - Tactique → Inspiration
 
 L’action agit alors de la même manière que sa version physique, mais sur le plan mental ou émotionnel. Il appartient au conteur (MJ ou joueur selon le contexte) d’en décrire les effets de façon cohérente dans la narration.
+
+---
+
+## Notions générales
+
+Ces notions ne sont pas attachées à une règle unique mais traversent l’ensemble du jeu. Elles constituent des principes de référence : lorsqu’une situation similaire se présente sans règle explicite, s’en inspirer est la bonne direction.
+
+---
+
+#### Tailles de zone
+
+Les zones d’effet suivent une progression canonique en trois crans :
+
+| Cran | Taille | Exemple typique |
+|---|---|---|
+| Petite | 3×3 | Bombe, cri de dragon (Voies), fumigène |
+| Normale | 5×5 | Grenade, manœuvre *Balayage* (joute), nombreux sorts |
+| Grande | 7×7 | Talent *Zone étendue* (archétype Artificier), sorts puissants |
+
+Cette progression sert de repère pour calibrer toute zone non précisée par ailleurs. Un effet "de zone" sans précision s’entend comme une zone **normale (5×5)**. Un modificateur *étendu* ou *agrandi* fait passer au cran supérieur.
+
+---
+
+#### Activation dans une zone
+
+Un effet de zone persistant (sol, mur intangible, piège, zone dangereuse…) se déclenche **une seule fois par cible et par exposition**, au premier des deux événements suivants :
+
+- la cible **entre dans la zone** (ou dans une case de la zone),
+- la cible **débute son tour** dans la zone.
+
+Cela évite qu’une cible immobile accumule les déclenchements à chaque action. Si la cible quitte la zone puis y revient, l’effet peut se déclencher à nouveau.
+
+*Utilisé notamment dans :* les murs intangibles élémentaires (Extension Magie), les pièges, les zones dangereuses (chapitre confrontation), les surfaces de sol élémentaires.
+
+---
+
+#### Résolution d’une action de zone
+
+Une action de zone n’est pas résolue d’un bloc contre une seule défense. Chaque cible est traitée individuellement selon deux étapes :
+
+1. **Défense passive** — le test de l’action est comparé à la défense passive de chaque cible. Si le test ne la dépasse pas, la cible reçoit **la moitié** des effets ; si elle est dépassée, la cible reçoit les effets **en totalité**.
+
+2. **Sauvegarde** — la cible effectue un test de sauvegarde (réflexes pour le physique, sang-froid pour le mental) contre l’expertise appropriée. En cas de **réussite**, elle ignore la moitié des effets restants.
+
+Résumé :
+
+| Défense passive | Sauvegarde | Effets reçus |
+|---|---|---|
+| Dépassée | Échec | 100% |
+| Dépassée | Réussite | 50% |
+| Non dépassée | Échec | 50% |
+| Non dépassée | Réussite | 0% |
+
+*Utilisé notamment dans :* les explosifs, les sorts à effet de zone, les manœuvres de balayage, les zones dangereuses, les murs et sols élémentaires.

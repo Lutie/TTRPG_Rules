@@ -155,7 +155,7 @@ La valeur associée à cet avantage représente le gain en point d’attribut (P
 
 #### Bonus d’ajustement de Sauvegardes
 
-Une caste dispose d’une sauvegarde majeure et d’une ou plusieurs sauvegardes mineures, le reste étant des sauvegardes hors caste. Les castes de base ont une majeure et une mineure ; d’autres castes peuvent avoir des dispositions différentes (plusieurs mineures, par exemple). Le bonus d’ajustement de sauvegarde est exprimé sous la forme +X/+Y/+Z où X est le bonus (à l’attribut) lorsqu’il s’agit de calculer les sauvegardes majeures, Y pour les sauvegardes mineures et Z les sauvegardes hors caste. Le bonus augmente directement l’attribut pour ces tests, ce qui peut permettre un meilleur modificateur.
+Une caste dispose d’une sauvegarde majeure et d’une ou plusieurs sauvegardes mineures, le reste étant des sauvegardes hors caste. Les castes de base ont une majeure et une mineure ; d’autres castes peuvent avoir des dispositions différentes (plusieurs mineures, par exemple). Le bonus d’ajustement de sauvegarde est exprimé sous la forme +X/+Y/+Z où X est le bonus au modificateur pour les sauvegardes majeures, Y pour les mineures et Z pour les hors caste. Ce bonus s’ajoute directement au modificateur (pas à l’attribut).
 
 #### Max Attribut de Caste
 
@@ -273,22 +273,22 @@ Dans le cas où le personnage ne souhaite pas améliorée un trait de caste ou s
 | II | Apprenti + | 2 | +8 (15) | +2/+1/+0 | 19 | +1 | Entraînement de Caste (1)<br>Formation Initiale |
 | III | Compagnon | 3 | +9 (24) | +3/+1/+0 | 19 | +1 | 1er Trait de Caste<br>Maîtrise de caste 2 |
 | IV | Compagnon + | 4 | +10 (34) | +3/+2/+0 | 19 | +2 | Entraînement de Caste (2)<br>Formation Finale<br>Action de Caste |
-| V | Expert | 5 | +11 (45) | +4/+2/+1 | 20 | +2 | Point de Personnage +1<br>Science de la Caste<br>Maîtrise de caste 3 |
+| V | Expert | 5 | +11 (45) | +3/+2/+1 | 20 | +2 | Point de Personnage +1<br>Science de la Caste<br>Maîtrise de caste 3 |
 | VI | Expert + | 6 | +12 (57) | +4/+2/+1 | 20 | +3 | Entraînement de Caste (3)<br>2nd Trait de Caste |
-| VII | Maître | 7 | +13 (70) | +5/+3/+1 | 20 | +3 | Point de Personnage +1<br>Science de la Caste +<br>Maîtrise de caste 4 |
-| VIII | Maître + | 8 | +14 (84) | +5/+3/+1 | 21 | +4 | Action de Caste améliorée<br>Compétences supérieures |
-| IX | Grand Maître | 9 | +15 (99) | +6/+3/+2 | 21 | +4 | Point de Personnage +1<br>Maîtrise de caste 5 |
-| X | Grand Maître + | 10 | +16 (115) | +6/+4/+2 | 21 | +5 | Récupération Supérieure (+1)<br>Savoir-Faire |
-| XI | Sommité | 11 | 17 | +7/+4/+2 | 22 | +5 | Point de Personnage +1<br>Maîtrise de caste 6 |
-| XII | Sommité + | 12 | 18 | +7/+4/+2 | 22 | +6 | Groupes supérieurs<br>Attributs supérieurs |
-| XIII | Épique | 13 | 19 | +8/+5/+3 | 22 | +6 | Point de Personnage +1<br>Maîtrise de caste 7 |
-| XIV | Épique + | 14 | 20 | +8/+5/+3 | 23 | +7 | Multi Caste ou Caste Élite<br>1ère Apothéose |
-| XV | Légende | 15 | 21 | +9/+5/+3 | 23 | +7 | Point de Personnage +1<br>Maîtrise de caste 8 |
-| XVI | Légende + | 16 | 22 | +9/+6/+3 | 23 | +8 | Récupération Extrême (+2)<br>2ème Apothéose |
-| XVII | Mythique | 17 | 23 | +10/+6/+4 | 24 | +8 | Point de Personnage +1<br>Maîtrise de caste 9 |
-| XVIII | Mythique + | 18 | 24 | +10/+6/+4 | 24 | +9 | Compétences extrêmes<br>Multi Caste ou Caste Élite +<br>3ème Apothéose |
-| XIX | Divin | 19 | 25 | +11/+7/+4 | 24 | +9 | Point de Personnage +1<br>Maîtrise de caste 10 |
-| XX | Divin + | 20 | 26 | +11/+7/+4 | 25 | +10 | Groupes extrêmes<br>Récupération Divine (+3)<br>Dernière Apothéose |
+| VII | Maître | 7 | +13 (70) | +4/+2/+1 | 20 | +3 | Point de Personnage +1<br>Science de la Caste +<br>Maîtrise de caste 4 |
+| VIII | Maître + | 8 | +14 (84) | +4/+3/+1 | 21 | +4 | Action de Caste améliorée<br>Compétences supérieures |
+| IX | Grand Maître | 9 | +15 (99) | +5/+3/+1 | 21 | +4 | Point de Personnage +1<br>Maîtrise de caste 5 |
+| X | Grand Maître + | 10 | +16 (115) | +5/+3/+2 | 21 | +5 | Récupération Supérieure (+1)<br>Savoir-Faire |
+| XI | Sommité | 11 | 17 | +5/+3/+2 | 22 | +5 | Point de Personnage +1<br>Maîtrise de caste 6 |
+| XII | Sommité + | 12 | 18 | +6/+4/+2 | 22 | +6 | Groupes supérieurs<br>Attributs supérieurs |
+| XIII | Épique | 13 | 19 | +6/+4/+2 | 22 | +6 | Point de Personnage +1<br>Maîtrise de caste 7 |
+| XIV | Épique + | 14 | 20 | +6/+4/+2 | 23 | +7 | Multi Caste ou Caste Élite<br>1ère Apothéose |
+| XV | Légende | 15 | 21 | +7/+4/+3 | 23 | +7 | Point de Personnage +1<br>Maîtrise de caste 8 |
+| XVI | Légende + | 16 | 22 | +7/+5/+3 | 23 | +8 | Récupération Extrême (+2)<br>2ème Apothéose |
+| XVII | Mythique | 17 | 23 | +7/+5/+3 | 24 | +8 | Point de Personnage +1<br>Maîtrise de caste 9 |
+| XVIII | Mythique + | 18 | 24 | +8/+5/+3 | 24 | +9 | Compétences extrêmes<br>Multi Caste ou Caste Élite +<br>3ème Apothéose |
+| XIX | Divin | 19 | 25 | +8/+5/+3 | 24 | +9 | Point de Personnage +1<br>Maîtrise de caste 10 |
+| XX | Divin + | 20 | 26 | +8/+6/+4 | 25 | +10 | Groupes extrêmes<br>Récupération Divine (+3)<br>Dernière Apothéose |
 
 *¹ Res. / Priv. : Ressources de Caste (maximum des ressources associées à la caste) et Privilège PC Max (maximum de PC dépensables en une fois lors du privilège). Ces deux valeurs sont toujours identiques.*
 
